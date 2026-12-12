@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 
 const { notFound, errorHandler } = require('./middleware/errorHandler');
+const api = require('./routes');
 
 function createApp() {
   const app = express();
@@ -16,6 +17,8 @@ function createApp() {
   app.get('/health', (req, res) => {
     res.json({ status: 'ok', service: 'colombo-open-deck-api', time: new Date().toISOString() });
   });
+
+  app.use('/api/v1', api);
 
   app.use(notFound);
   app.use(errorHandler);
