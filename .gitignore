@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log*
+.env
+serviceAccountKey.json
+*.serviceAccount.json
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+mobile/android/local.properties
+mobile/android/.gradle/
+mobile/android/app/release/
+*.keystore
+*.jks
+key.properties
+
+# OS
+.DS_Store
+Thumbs.db
