@@ -1,17 +1,21 @@
-# colombo_open_deck
+# Colombo Open Deck: Flutter app
 
-Colombo open-deck tourist bus companion
+MVVM with Provider. See [`../docs/SETUP.md`](../docs/SETUP.md) to run it.
 
-## Getting Started
+```
+lib/
+  core/          config, theme, Colombo time helpers, typed exceptions, DataResult
+  models/        plain Dart models with JSON mapping
+  services/
+    api/         ApiClient (Dio, auth header, error mapping) and ApiService (one method per endpoint)
+    hive/        HiveService (local storage) and SyncQueue (offline write queue)
+    auth_service.dart, connectivity_service.dart, sync_service.dart
+  repositories/  single source of truth per data type: network first, Hive cache fallback, queue offline writes
+  viewmodels/    ChangeNotifiers holding screen state and form rules
+  views/         screens (auth, home, routes, stops, booking, tickets, reviews, profile)
+  widgets/       BusRouteTimeline, DeckSeatPicker, TicketQRCard, SyncStatusBadge, shared state views
+```
 
-This project is a starting point for a Flutter application.
+Data flow: View → ViewModel → Repository → (ApiService | HiveService). Views never call services directly.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Tests: `flutter test` (unit tests for models, validation, API error mapping and sync; widget tests for custom widgets).
