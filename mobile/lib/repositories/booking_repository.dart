@@ -50,7 +50,7 @@ class BookingRepository implements SyncHandler {
         for (final b in server)
           if (!_queue.hasPendingDelete(b.id))
             _queue.hasPendingFor(b.id) ? local.firstWhere((l) => l.id == b.id, orElse: () => b) : b,
-        ...local.where((l) => l.isLocal || l.syncState == BookingSyncState.failed && l.isLocal),
+        ...local.where((l) => l.isLocal),
       ];
       await _saveAll(merged);
       return DataResult(cached);
