@@ -15,7 +15,7 @@ import 'booking_repository.dart' show WriteResult;
 import 'sync_handler.dart';
 
 /// Reviews and private trip notes per stop, with full CRUD and offline queueing.
-/// Cached per stop in Hive ("user:reviews:<stopId>").
+/// Cached per stop in Hive (`user:reviews:{stopId}`).
 class ReviewRepository implements SyncHandler {
   ReviewRepository(this._api, this._hive, this._queue, {required bool Function() isOnline}) : _isOnline = isOnline;
 

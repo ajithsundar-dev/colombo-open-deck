@@ -30,7 +30,9 @@ class ReviewsViewModel extends BaseViewModel {
   Future<void> load({bool silent = false}) => guard(() async {
         if (stopId != null) {
           final result = await _repo.getForStop(stopId!);
-          (_reviews, _average) = result.data;
+          final (reviews, average) = result.data;
+          _reviews = reviews;
+          _average = average;
           setCacheInfo(result.fromCache, result.cachedAt);
         } else {
           final result = await _repo.getMine();

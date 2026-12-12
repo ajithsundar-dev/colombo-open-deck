@@ -56,6 +56,7 @@ class ApiClient {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
+      case DioExceptionType.transformTimeout:
         return const NetworkException('The server is taking too long to respond. Please try again.');
       case DioExceptionType.connectionError:
         return const NetworkException();
