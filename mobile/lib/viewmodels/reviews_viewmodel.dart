@@ -11,11 +11,13 @@ import 'base_viewmodel.dart';
 class ReviewsViewModel extends BaseViewModel {
   ReviewsViewModel(this._repo, SyncService sync, {this.stopId}) {
     _syncSub = sync.onSynced.listen((_) => load(silent: true));
+    _changeSub = _repo.changes.listen((_) => load(silent: true));
   }
 
   final ReviewRepository _repo;
   final String? stopId;
   late final StreamSubscription<void> _syncSub;
+  late final StreamSubscription<void> _changeSub;
 
   List<Review> _reviews = [];
   double? _average;
@@ -71,6 +73,7 @@ class ReviewsViewModel extends BaseViewModel {
   @override
   void dispose() {
     _syncSub.cancel();
+    _changeSub.cancel();
     super.dispose();
   }
 }

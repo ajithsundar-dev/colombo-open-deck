@@ -8,7 +8,6 @@ import '../models/stop.dart';
 import '../repositories/booking_repository.dart';
 import '../repositories/route_repository.dart';
 import '../repositories/stop_repository.dart';
-import '../services/sync_service.dart';
 import 'base_viewmodel.dart';
 
 class NextDeparture {
@@ -19,8 +18,8 @@ class NextDeparture {
 }
 
 class HomeViewModel extends BaseViewModel {
-  HomeViewModel(this._routes, this._stops, this._bookings, SyncService sync) {
-    _syncSub = sync.onSynced.listen((_) => _reloadBookings());
+  HomeViewModel(this._routes, this._stops, this._bookings) {
+    _syncSub = _bookings.changes.listen((_) => _showCachedBookings());
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => notifyListeners());
   }
 
@@ -49,6 +48,11 @@ class HomeViewModel extends BaseViewModel {
         setCacheInfo(routes.fromCache || stops.fromCache, routes.cachedAt);
         await _reloadBookings(notify: false);
       });
+
+  void _showCachedBookings() {
+    _upcoming = _bookings.cached.where((b) => b.isUpcoming).take(3).toList();
+    notifyListeners();
+  }
 
   Future<void> _reloadBookings({bool notify = true}) async {
     final result = await _bookings.getBookings();

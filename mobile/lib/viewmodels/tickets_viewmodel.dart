@@ -10,10 +10,15 @@ import 'base_viewmodel.dart';
 class TicketsViewModel extends BaseViewModel {
   TicketsViewModel(this._repo, SyncService sync) {
     _syncSub = sync.onSynced.listen((_) => load(silent: true));
+    _changeSub = _repo.changes.listen((_) {
+      _bookings = _repo.cached;
+      notifyListeners();
+    });
   }
 
   final BookingRepository _repo;
   late final StreamSubscription<void> _syncSub;
+  late final StreamSubscription<void> _changeSub;
   List<Booking> _bookings = [];
 
   List<Booking> get upcoming => _bookings.where((b) => b.isUpcoming).toList();
@@ -46,6 +51,7 @@ class TicketsViewModel extends BaseViewModel {
   @override
   void dispose() {
     _syncSub.cancel();
+    _changeSub.cancel();
     super.dispose();
   }
 }

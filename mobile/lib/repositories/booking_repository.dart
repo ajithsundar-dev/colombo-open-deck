@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:uuid/uuid.dart';
 
 import '../core/app_config.dart';
@@ -24,6 +26,12 @@ class BookingRepository implements SyncHandler {
   final bool Function() _isOnline;
   static const _key = 'user:bookings';
   static const _uuid = Uuid();
+  final _changes = StreamController<void>.broadcast();
+
+  /// Fires after the user's data changes on the device (a write or a sync), so open screens can refresh.
+  Stream<void> get changes => _changes.stream;
+
+  void _notify() => _changes.add(null);
 
   List<Booking> get cached {
     final raw = _hive.getCache(_key) as List? ?? const [];
@@ -36,9 +44,13 @@ class BookingRepository implements SyncHandler {
   Future<void> _upsert(Booking booking, {String? replaceId}) async {
     final list = cached.where((b) => b.id != booking.id && b.id != replaceId).toList()..add(booking);
     await _saveAll(list);
+    _notify();
   }
 
-  Future<void> _removeLocal(String id) => _saveAll(cached.where((b) => b.id != id).toList());
+  Future<void> _removeLocal(String id) async {
+    await _saveAll(cached.where((b) => b.id != id).toList());
+    _notify();
+  }
 
   /// Loads from the API, keeping local changes that have not synced yet.
   Future<DataResult<List<Booking>>> getBookings() async {

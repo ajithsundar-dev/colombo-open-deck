@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:uuid/uuid.dart';
 
 import '../core/app_config.dart';
@@ -22,6 +24,12 @@ class ReviewRepository implements SyncHandler {
   final SyncQueue _queue;
   final bool Function() _isOnline;
   static const _uuid = Uuid();
+  final _changes = StreamController<void>.broadcast();
+
+  /// Fires after the user's data changes on the device (a write or a sync), so open screens can refresh.
+  Stream<void> get changes => _changes.stream;
+
+  void _notify() => _changes.add(null);
   static const _mineKey = 'user:reviews:mine';
 
   static String _key(String stopId) => 'user:reviews:$stopId';
@@ -41,12 +49,14 @@ class ReviewRepository implements SyncHandler {
         ..insert(0, review);
       await _save(key, list);
     }
+    _notify();
   }
 
   Future<void> _removeLocal(Review review) async {
     for (final key in [_key(review.stopId), _mineKey]) {
       await _save(key, _cachedFor(key).where((r) => r.id != review.id).toList());
     }
+    _notify();
   }
 
   List<Review> _mergeWithPending(List<Review> server, List<Review> local) => [
