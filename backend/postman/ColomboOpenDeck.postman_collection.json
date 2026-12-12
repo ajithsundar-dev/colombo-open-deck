@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Colombo Open Deck API",
-    "description": "Set baseUrl and idToken (Firebase ID token) in the collection variables. Admin requests need an email listed in ADMIN_EMAILS.",
+    "description": "Set baseUrl, firebaseApiKey, email and password in the collection variables, then run \"0. Sign in\" to fill idToken. Admin requests need an email listed in ADMIN_EMAILS.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -18,6 +18,18 @@
     {
       "key": "baseUrl",
       "value": "http://localhost:3000"
+    },
+    {
+      "key": "firebaseApiKey",
+      "value": "PASTE_WEB_API_KEY"
+    },
+    {
+      "key": "email",
+      "value": "you@example.com"
+    },
+    {
+      "key": "password",
+      "value": "your-password"
     },
     {
       "key": "idToken",
@@ -49,6 +61,57 @@
     }
   ],
   "item": [
+    {
+      "name": "0. Sign in (gets idToken)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('signed in', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('idToken', pm.response.json().idToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={{firebaseApiKey}}",
+          "protocol": "https",
+          "host": [
+            "identitytoolkit",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "accounts:signInWithPassword"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{firebaseApiKey}}"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"returnSecureToken\": true\n}"
+        },
+        "description": "Firebase Auth REST sign-in. Copy the Web API key from Firebase console > Project settings > General."
+      }
+    },
     {
       "name": "Health",
       "request": {
