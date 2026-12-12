@@ -43,6 +43,13 @@ void main() {
     expect(e.message, 'Seats already booked: U2');
   });
 
+  test('401 is retried later rather than dropped from the queue', () {
+    final e = ApiClient.mapDioError(response(401, {'error': {'code': 'UNAUTHORIZED', 'message': 'Invalid auth token'}}))
+        as ApiException;
+    expect(e.isUnauthorized, isTrue);
+    expect(e.isPermanent, isFalse);
+  });
+
   test('500 hides server details and is retryable', () {
     final e = ApiClient.mapDioError(response(500, 'stack trace...')) as ApiException;
     expect(e.message, contains('server had a problem'));

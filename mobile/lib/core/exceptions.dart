@@ -33,7 +33,9 @@ class ApiException extends AppException {
   bool get isNotFound => statusCode == 404;
 
   /// 4xx errors will fail again if retried, so queued operations are dropped.
-  bool get isPermanent => statusCode >= 400 && statusCode < 500 && statusCode != 408 && statusCode != 429;
+  /// 401 is excluded: at app start the Firebase session may not be restored yet, so we retry later.
+  bool get isPermanent =>
+      statusCode >= 400 && statusCode < 500 && !const {401, 408, 429}.contains(statusCode);
 }
 
 class AuthException extends AppException {

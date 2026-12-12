@@ -69,7 +69,7 @@ npm test         # 13 API tests (in-memory, no Firebase needed)
    `localhost` as seen from the emulator, so the local backend from step 4 just works.
 5. Change the server any time from **Profile > Server address**.
 
-Automated tests: `flutter test` (27 tests) and `flutter analyze` (no issues).
+Automated tests: `flutter test` (28 tests) and `flutter analyze` (no issues).
 
 ### Showing offline mode in the demo
 

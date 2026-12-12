@@ -62,7 +62,7 @@ See **[docs/SETUP.md](docs/SETUP.md)**.
 
 ```bash
 cd backend && npm install && npm test          # 13 API tests
-cd mobile && flutter pub get && flutter test   # 27 app tests
+cd mobile && flutter pub get && flutter test   # 28 app tests
 ```
 
 ## Tech stack
