@@ -20,8 +20,13 @@ class HiveService {
   late Box<String> _queue;
   late Box<String> _settings;
 
-  Future<void> init() async {
-    await Hive.initFlutter();
+  /// [testPath] lets unit tests use a temporary folder instead of the app documents directory.
+  Future<void> init({String? testPath}) async {
+    if (testPath != null) {
+      Hive.init(testPath);
+    } else {
+      await Hive.initFlutter();
+    }
     _cache = await Hive.openBox<String>(_cacheBox);
     _savedStops = await Hive.openBox<String>(_savedStopsBox);
     _queue = await Hive.openBox<String>(_queueBox);
