@@ -96,8 +96,11 @@ cd mobile
 flutter build apk --release --dart-define=API_BASE_URL=https://<your-service>.onrender.com/api/v1
 ```
 
-The APK is at `mobile/build/app/outputs/flutter-apk/app-release.apk`. Upload it to a GitHub Release
-(repo page > **Releases > Draft a new release**) or Google Drive and put the link in the report appendix.
+The APK is at `mobile/build/app/outputs/flutter-apk/app-release.apk`.
+
+The brief requires it on **Google Drive**: upload it, then **Share > General access > Anyone with the link > Viewer**,
+and put that link in report Appendix B. Do the same for the demo video (Appendix A) and the slides (Appendix D).
+Install the APK on a real phone or a fresh emulator once to check it opens and talks to the Render API.
 
 ## 8. Postman
 
