@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_config.dart';
 import '../../repositories/stop_repository.dart';
 import '../../services/sync_service.dart';
 import '../../viewmodels/auth_viewmodel.dart';
@@ -26,7 +27,7 @@ class ProfileScreen extends StatelessWidget {
           child: TextFormField(
             controller: controller,
             keyboardType: TextInputType.url,
-            decoration: const InputDecoration(helperText: 'Emulator + local API: http://10.0.2.2:3000/api/v1', helperMaxLines: 2),
+            decoration: InputDecoration(helperText: 'Live: ${AppConfig.liveApiBaseUrl}\nLocal (emulator): ${AppConfig.localEmulatorApiBaseUrl}', helperMaxLines: 3),
             validator: ProfileViewModel.validateUrl,
           ),
         ),

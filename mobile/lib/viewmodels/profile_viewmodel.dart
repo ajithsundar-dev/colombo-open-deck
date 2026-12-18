@@ -17,7 +17,7 @@ class ProfileViewModel extends ChangeNotifier {
     final value = (v ?? '').trim();
     final uri = Uri.tryParse(value);
     if (value.isEmpty || uri == null || !uri.hasScheme || !(uri.scheme == 'http' || uri.scheme == 'https') || uri.host.isEmpty) {
-      return 'Enter a full URL, e.g. https://colombo-open-deck-api.onrender.com/api/v1';
+      return 'Enter a full URL, e.g. https://colombo-open-deck.vercel.app/api/v1';
     }
     return null;
   }

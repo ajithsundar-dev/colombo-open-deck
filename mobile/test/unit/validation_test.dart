@@ -31,6 +31,6 @@ void main() {
 
   test('server URL must be http(s)', () {
     expect(ProfileViewModel.validateUrl('localhost:3000'), isNotNull);
-    expect(ProfileViewModel.validateUrl('https://api.onrender.com/api/v1'), isNull);
+    expect(ProfileViewModel.validateUrl('https://colombo-open-deck.vercel.app/api/v1'), isNull);
   });
 }
