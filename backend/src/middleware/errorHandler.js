@@ -12,7 +12,8 @@ function errorHandler(err, req, res, next) {
 
   const status = err instanceof ApiError ? err.status : 500;
   if (status >= 500) {
-    console.error(`[error] ${req.method} ${req.originalUrl}`, err);
+    console.error(`[error] ${req.method} ${req.originalUrl}: ${err.message}`);
+    console.error(err.stack);
   }
 
   res.status(status).json({

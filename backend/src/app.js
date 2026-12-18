@@ -5,6 +5,7 @@ const morgan = require('morgan');
 
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const api = require('./routes');
+const { credentialStatus } = require('./config/firebase');
 
 function createApp() {
   const app = express();
@@ -15,7 +16,13 @@ function createApp() {
   if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 
   app.get('/health', (req, res) => {
-    res.json({ status: 'ok', service: 'colombo-open-deck-api', time: new Date().toISOString() });
+    res.json({
+      status: 'ok',
+      service: 'colombo-open-deck-api',
+      time: new Date().toISOString(),
+      // Helps diagnose hosting set-up; reports only whether credentials parse, never their values.
+      firebaseCredentials: credentialStatus(),
+    });
   });
 
   app.use('/api/v1', api);
