@@ -1,3 +1,6 @@
+// Layer:   Custom widget
+// Purpose: StopImage: stop photo with a category-icon placeholder.
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_theme.dart';

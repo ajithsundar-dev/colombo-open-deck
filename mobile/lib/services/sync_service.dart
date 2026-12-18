@@ -1,3 +1,6 @@
+// Layer:   Service
+// Purpose: Replays the offline queue to the API when the device is back online.
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';

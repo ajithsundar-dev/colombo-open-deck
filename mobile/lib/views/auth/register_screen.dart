@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Create-account screen with validation.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

@@ -1,3 +1,6 @@
+// Layer:   View (part)
+// Purpose: One review in a list, with edit/delete menu for the owner.
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/colombo_time.dart';

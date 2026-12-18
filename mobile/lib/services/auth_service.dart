@@ -1,3 +1,6 @@
+// Layer:   Service
+// Purpose: Firebase Authentication wrapper with friendly error messages.
+
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../core/exceptions.dart';

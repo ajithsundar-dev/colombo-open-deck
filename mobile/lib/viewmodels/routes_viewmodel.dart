@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: Routes list with search by route or stop name.
+
 import '../models/bus_route.dart';
 import '../models/stop.dart';
 import '../repositories/route_repository.dart';

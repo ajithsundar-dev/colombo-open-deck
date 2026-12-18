@@ -1,3 +1,6 @@
+// Layer:   App shell
+// Purpose: MaterialApp, Provider registrations and the AuthGate that picks login or home.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

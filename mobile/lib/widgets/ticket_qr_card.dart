@@ -1,3 +1,6 @@
+// Layer:   Custom widget
+// Purpose: TicketQRCard: boarding pass with an offline QR code.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 

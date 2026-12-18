@@ -1,3 +1,6 @@
+// Layer:   Repository
+// Purpose: Stops: network first, cache fallback, and saved stops for offline reading.
+
 import '../core/data_result.dart';
 import '../core/exceptions.dart';
 import '../models/stop.dart';

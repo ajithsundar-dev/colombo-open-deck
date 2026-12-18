@@ -1,3 +1,6 @@
+// Layer:   Repository
+// Purpose: Routes, timetable and seat availability: network first, cache fallback.
+
 import '../core/data_result.dart';
 import '../core/exceptions.dart';
 import '../models/bus_route.dart';

@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: Login/register state and form validators.
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';

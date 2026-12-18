@@ -1,3 +1,6 @@
+// Layer:   Custom widget
+// Purpose: BusRouteTimeline: vertical stop timeline drawn with CustomPainter.
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_theme.dart';

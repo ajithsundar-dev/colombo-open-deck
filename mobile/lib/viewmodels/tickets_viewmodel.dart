@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: My tickets: upcoming/past bookings and cancelling.
+
 import 'dart:async';
 
 import '../core/exceptions.dart';

@@ -1,3 +1,6 @@
+// Layer:   Core
+// Purpose: Material 3 theme, brand colours and category icons.
+
 import 'package:material_ui/material_ui.dart';
 
 /// Material 3 theme built around the red of Colombo's double-decker buses.

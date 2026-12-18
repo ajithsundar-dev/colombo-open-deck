@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: Taken and free seats for a departure on a date.
+
 class SeatAvailability {
   const SeatAvailability({
     required this.scheduleId,

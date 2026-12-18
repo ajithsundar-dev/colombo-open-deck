@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: All of the user's notes and reviews.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

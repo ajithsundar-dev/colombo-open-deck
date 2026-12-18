@@ -1,3 +1,6 @@
+// Layer:   Repository
+// Purpose: Sign in, register and sign out (clears the user's offline data).
+
 import '../models/app_user.dart';
 import '../services/auth_service.dart';
 import '../services/hive/hive_service.dart';

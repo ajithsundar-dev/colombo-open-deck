@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: A seat booking / ticket, including its offline sync state and QR payload.
+
 import '../core/app_config.dart';
 import '../core/colombo_time.dart';
 

@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Explore stops grid with search, filters and offline saving.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

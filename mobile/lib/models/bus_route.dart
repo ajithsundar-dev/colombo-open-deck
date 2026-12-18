@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: A bus route with fares, stops and departures.
+
 import 'schedule.dart';
 import 'stop.dart';
 

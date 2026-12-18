@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: A review or private trip note about a stop.
+
 import '../core/app_config.dart';
 
 /// A public review or a private trip note about a stop.

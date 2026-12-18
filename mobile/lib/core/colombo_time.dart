@@ -1,3 +1,6 @@
+// Layer:   Core
+// Purpose: Date/time helpers that always use Colombo time (UTC+5:30).
+
 import 'package:intl/intl.dart';
 
 /// The bus runs on Colombo time (UTC+5:30, no daylight saving), whatever the phone's time zone.

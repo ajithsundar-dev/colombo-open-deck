@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: Stops list with search, category filter and saved-for-offline toggle.
+
 import '../models/stop.dart';
 import '../repositories/stop_repository.dart';
 import 'base_viewmodel.dart';

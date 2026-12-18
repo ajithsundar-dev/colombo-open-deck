@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: Booking form state and rules (route, date, departure, deck, seats, contact).
+
 import '../core/colombo_time.dart';
 import '../core/exceptions.dart';
 import '../models/booking.dart';

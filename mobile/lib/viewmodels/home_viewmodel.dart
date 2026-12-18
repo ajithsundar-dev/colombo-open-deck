@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: Home dashboard: next departure countdown, upcoming trips, featured stops.
+
 import 'dart:async';
 
 import '../core/colombo_time.dart';

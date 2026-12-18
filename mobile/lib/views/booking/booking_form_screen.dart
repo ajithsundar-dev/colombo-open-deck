@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Book or edit a seat (Create / Update of bookings).
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

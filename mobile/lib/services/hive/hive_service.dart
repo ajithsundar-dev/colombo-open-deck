@@ -1,3 +1,6 @@
+// Layer:   Service (local storage)
+// Purpose: Hive boxes for the offline cache, saved stops, sync queue and settings.
+
 import 'dart:convert';
 
 import 'package:hive_flutter/hive_flutter.dart';

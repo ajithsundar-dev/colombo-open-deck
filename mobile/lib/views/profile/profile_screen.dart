@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Profile: my notes, sync status, server address, sign out.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

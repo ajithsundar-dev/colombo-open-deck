@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Sign-in screen with validation and password reset.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

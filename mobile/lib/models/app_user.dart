@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: The signed-in user.
+
 class AppUser {
   const AppUser({required this.uid, required this.email, required this.displayName});
 

@@ -1,3 +1,6 @@
+// Layer:   Custom widget
+// Purpose: Shared loading, error, empty and offline-banner views.
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/colombo_time.dart';

@@ -1,3 +1,6 @@
+// Layer:   Custom widget
+// Purpose: DeckSeatPicker: seat map for the upper or lower deck.
+
 import 'package:material_ui/material_ui.dart';
 
 /// Seat map for one deck of the bus. Seats are laid out 2 + aisle + 2 per row and named

@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Route detail: fares, today's departures and stop timeline.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

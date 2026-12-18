@@ -1,3 +1,6 @@
+// Layer:   Service
+// Purpose: Tells the app whether the device is online and when that changes.
+
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';

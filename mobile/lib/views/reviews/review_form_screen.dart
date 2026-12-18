@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Create or edit a review / trip note.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

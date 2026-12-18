@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: One departure in the timetable.
+
 import '../core/colombo_time.dart';
 
 /// One departure in the timetable, e.g. the 08:30 Heritage Loop that runs every day.

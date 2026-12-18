@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: One offline write waiting in the sync queue.
+
 /// A write made while offline, waiting in the Hive queue to be sent to the API.
 enum SyncEntity { booking, review }
 

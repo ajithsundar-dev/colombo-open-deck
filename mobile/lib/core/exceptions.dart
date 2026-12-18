@@ -1,3 +1,6 @@
+// Layer:   Core
+// Purpose: Typed errors (network, API, auth) shown to the user.
+
 /// Errors the UI knows how to show. Repositories convert Dio/Firebase errors into these.
 sealed class AppException implements Exception {
   const AppException(this.message);

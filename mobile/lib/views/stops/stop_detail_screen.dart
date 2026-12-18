@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Stop guide: story, hours, fee, tips and notes/reviews.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

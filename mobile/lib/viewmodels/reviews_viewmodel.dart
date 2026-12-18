@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: Reviews/notes list and create, edit, delete for a stop or for "my notes".
+
 import 'dart:async';
 
 import '../core/exceptions.dart';

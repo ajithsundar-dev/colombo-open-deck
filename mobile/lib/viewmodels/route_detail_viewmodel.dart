@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: One route with its stops and today's departures.
+
 import '../core/colombo_time.dart';
 import '../models/bus_route.dart';
 import '../models/schedule.dart';

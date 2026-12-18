@@ -1,3 +1,6 @@
+// Layer:   Model
+// Purpose: A bus stop / attraction.
+
 class Stop {
   const Stop({
     required this.id,

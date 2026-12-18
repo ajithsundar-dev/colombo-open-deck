@@ -1,3 +1,6 @@
+// Layer:   Service (API)
+// Purpose: One method per REST endpoint, returning models.
+
 import '../../models/booking.dart';
 import '../../models/bus_route.dart';
 import '../../models/review.dart';

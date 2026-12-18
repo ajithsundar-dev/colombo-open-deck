@@ -1,3 +1,6 @@
+// Layer:   View
+// Purpose: Bottom navigation with the five main tabs; creates the tab ViewModels.
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';

@@ -1,3 +1,6 @@
+// Layer:   ViewModel (base)
+// Purpose: Shared loading, error and cache-banner state for all ViewModels.
+
 import 'package:flutter/foundation.dart';
 
 import '../core/exceptions.dart';

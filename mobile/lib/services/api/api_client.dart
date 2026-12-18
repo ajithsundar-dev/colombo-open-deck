@@ -1,3 +1,6 @@
+// Layer:   Service (API)
+// Purpose: Dio HTTP client: base URL, auth header, and mapping failures to AppException.
+
 import 'package:dio/dio.dart';
 
 import '../../core/app_config.dart';

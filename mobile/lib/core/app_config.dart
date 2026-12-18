@@ -1,3 +1,6 @@
+// Layer:   Core
+// Purpose: App-wide constants such as the API address and timeouts.
+
 /// App wide constants.
 ///
 /// The app talks to the live API on Vercel by default. To use a backend running on your PC

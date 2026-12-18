@@ -1,3 +1,6 @@
+// Layer:   Service (local storage)
+// Purpose: Persistent queue of offline writes, with collapsing of repeated edits.
+
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:uuid/uuid.dart';
 

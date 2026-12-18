@@ -1,3 +1,6 @@
+// Layer:   Repository
+// Purpose: Reviews/notes CRUD: online via the API, offline via the Hive cache and sync queue.
+
 import 'dart:async';
 
 import 'package:uuid/uuid.dart';

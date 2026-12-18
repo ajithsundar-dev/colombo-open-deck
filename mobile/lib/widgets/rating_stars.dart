@@ -1,3 +1,6 @@
+// Layer:   Custom widget
+// Purpose: RatingStars: read-only or tappable 1-5 star rating.
+
 import 'package:material_ui/material_ui.dart';
 
 /// Star rating; interactive when [onChanged] is set.

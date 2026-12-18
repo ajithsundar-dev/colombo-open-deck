@@ -1,3 +1,6 @@
+// Layer:   Custom widget
+// Purpose: SyncStatusBadge: online/offline/pending-sync chip.
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

@@ -1,3 +1,6 @@
+// Layer:   ViewModel
+// Purpose: Profile settings such as the server address.
+
 import 'package:flutter/foundation.dart';
 
 import '../services/api/api_client.dart';

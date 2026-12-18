@@ -1,3 +1,6 @@
+// Layer:   Entry point
+// Purpose: Starts Firebase, builds services and repositories (dependency wiring) and runs the app.
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 

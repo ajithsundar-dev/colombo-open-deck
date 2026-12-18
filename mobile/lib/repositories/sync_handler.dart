@@ -1,3 +1,6 @@
+// Layer:   Repository (interface)
+// Purpose: Contract for repositories whose offline writes SyncService can replay.
+
 import '../models/sync_operation.dart';
 
 /// Implemented by repositories whose writes can be queued offline.
