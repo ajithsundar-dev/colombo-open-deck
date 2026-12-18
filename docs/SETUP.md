@@ -57,7 +57,7 @@ Edit `.env`: keep `GOOGLE_APPLICATION_CREDENTIALS=./serviceAccountKey.json` and 
 ```bash
 npm run seed     # loads 12 Colombo stops, 3 routes and 10 departures into Firestore
 npm run dev      # http://localhost:3000/health should say {"status":"ok"}
-npm test         # 13 API tests (in-memory, no Firebase needed)
+npm test         # 17 API tests (in-memory, no Firebase needed)
 ```
 
 ## 5. Run the app on the emulator (you)
@@ -65,9 +65,10 @@ npm test         # 13 API tests (in-memory, no Firebase needed)
 1. Android Studio > **Open** > the `mobile` folder.
 2. **Device Manager > Create device > Pixel 7 > API 35** (any recent image), then start it.
 3. In the terminal: `flutter pub get`, then press **Run** (or `flutter run`).
-4. Tap **Create account** and register. The app uses `http://10.0.2.2:3000/api/v1`, which is your computer's
-   `localhost` as seen from the emulator, so the local backend from step 4 just works.
-5. Change the server any time from **Profile > Server address**.
+4. Tap **Create account** and register. By default the app uses the live API
+   `https://colombo-open-deck.vercel.app/api/v1`, so your PC backend does not need to be running.
+5. To use the backend on your PC instead: `flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api/v1`
+   (`10.0.2.2` is your PC as seen from the emulator), or change it in **Profile > Server address**.
 
 Automated tests: `flutter test` (28 tests) and `flutter analyze` (no issues).
 
@@ -88,8 +89,11 @@ Automated tests: `flutter test` (28 tests) and `flutter analyze` (no issues).
    - `FIREBASE_SERVICE_ACCOUNT` = the whole contents of `serviceAccountKey.json`
      (PowerShell: `Get-Content C:\dev\colombo-open-deck\backend\serviceAccountKey.json -Raw | Set-Clipboard`, then Ctrl+V)
    - `ADMIN_EMAILS` = your email
-5. Click **Deploy**. When it finishes, open the domain shown (like `https://colombo-open-deck-xxxx.vercel.app`)
-   with `/health` and `/api/v1/routes` on the end.
+5. Click **Deploy**. When it finishes, open the domain shown with `/health` and `/api/v1/routes` on the end.
+   `/health` shows `"firebaseCredentials":"ok"` when the key was read correctly.
+6. If you change an environment variable later: **Deployments > ⋯ > Redeploy**, or it is not picked up.
+
+Live API for this project: **https://colombo-open-deck.vercel.app** (pushing to `main` redeploys it automatically).
 
 (`backend/api/index.js` and `backend/vercel.json` make this work.)
 
@@ -97,8 +101,11 @@ Automated tests: `flutter test` (28 tests) and `flutter analyze` (no issues).
 
 ```bash
 cd mobile
-flutter build apk --release --dart-define=API_BASE_URL=https://<your-project>.vercel.app/api/v1
+flutter build apk --release
 ```
+
+The live Vercel address is built in. For a different backend add
+`--dart-define=API_BASE_URL=https://<other-host>/api/v1`.
 
 The APK is at `mobile/build/app/outputs/flutter-apk/app-release.apk`.
 
@@ -119,7 +126,8 @@ Install the APK on a real phone or a fresh emulator once to check it opens and t
 | Problem | Fix |
 | --- | --- |
 | App shows "Firebase setup needed" | Step 2 not done, or rebuild after running `flutterfire configure` |
-| "You appear to be offline" on emulator with local API | Is `npm run dev` running? Is the server address `http://10.0.2.2:3000/api/v1`? |
+| "You appear to be offline" | Live API: check https://colombo-open-deck.vercel.app/health. Local API: is `npm run dev` running and the server address `http://10.0.2.2:3000/api/v1`? |
+| `/api/v1/...` returns 500 on Vercel | Open `/health`: `firebaseCredentials` must be `ok`. Otherwise fix the env var and Redeploy |
 | 401 errors | Sign out and in again; check backend credentials (step 3) |
 | `npm run seed` says credentials missing | `.env` must be in `backend/` and point to the key file |
 | Gradle / material_ui errors | Run `flutter upgrade`, then `flutter clean && flutter pub get` |

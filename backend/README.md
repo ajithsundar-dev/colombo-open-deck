@@ -1,6 +1,7 @@
 # Colombo Open Deck API
 
-Node.js + Express REST API over Firebase Firestore. All responses are JSON:
+Node.js + Express REST API over Firebase Firestore, deployed on Vercel at
+**https://colombo-open-deck.vercel.app** (`/health`, `/api/v1/...`). All responses are JSON:
 `{ "data": ... }` on success, `{ "error": { "code", "message", "details?" } }` on failure.
 
 ## Run locally
@@ -15,7 +16,34 @@ npm run dev
 
 No Firebase yet? `DATA_STORE=memory npm start` runs with in-memory demo data (reads work; writes need a token).
 
-`npm test` runs the automated API tests (in-memory, no Firebase needed).
+`npm test` runs the 17 automated API tests (in-memory, no Firebase needed).
+
+## Folder map
+
+```
+backend/
+├── api/index.js          Vercel serverless entry (exports the Express app)
+├── src/
+│   ├── index.js          local server (npm start / npm run dev)
+│   ├── app.js            Express setup, /health, /api/v1 router, error handling
+│   ├── config/           firebase-admin initialisation
+│   ├── routes/           URL → controller wiring, auth rules per resource
+│   ├── controllers/      request handling for routes, stops, schedules, bookings, reviews
+│   ├── repositories/     Firestore data access (+ in-memory version for tests)
+│   ├── middleware/       Firebase token check, admin check, JSON error handler
+│   ├── validators/       request body schemas
+│   └── utils/            ApiError, async wrapper
+├── seed/                 Colombo stops, routes, timetable + loader (npm run seed)
+├── tests/                node:test + supertest
+├── postman/              Postman collection
+├── firestore.rules       deny-all rules (clients go through this API)
+└── vercel.json           sends every request to api/index.js
+```
+
+## Deploy (Vercel)
+
+Root directory `backend`, framework preset **Other**, environment variables
+`FIREBASE_SERVICE_ACCOUNT` (whole service-account JSON) and `ADMIN_EMAILS`. See `../docs/SETUP.md` step 6.
 
 ## Endpoints (`/api/v1`)
 
