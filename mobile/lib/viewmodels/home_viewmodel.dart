@@ -41,6 +41,7 @@ class HomeViewModel extends BaseViewModel {
   List<Booking> get upcomingBookings => _upcoming;
   List<BusRoute> get routes => _routeList;
 
+  /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load() => guard(() async {
         final routes = await _routes.getRoutes();
         final schedules = await _routes.getAllSchedules();

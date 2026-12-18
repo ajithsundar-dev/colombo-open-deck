@@ -30,6 +30,7 @@ class ReviewsViewModel extends BaseViewModel {
   double? get averageRating => _average;
   String? get actionError => _actionError;
 
+  /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load({bool silent = false}) => guard(() async {
         if (stopId != null) {
           final result = await _repo.getForStop(stopId!);

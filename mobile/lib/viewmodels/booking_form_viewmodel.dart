@@ -98,6 +98,7 @@ class BookingFormViewModel extends BaseViewModel {
     return _allSchedules.any((s) => s.routeId == _routeId && s.runsOn(day));
   }
 
+  /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load() => guard(() async {
         final routes = await _routes.getRoutes();
         final schedules = await _routes.getAllSchedules();

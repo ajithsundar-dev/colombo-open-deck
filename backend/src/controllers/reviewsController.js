@@ -31,12 +31,14 @@ async function list(req, res) {
   res.json({ data: reviews, count: reviews.length, averageRating });
 }
 
+/** GET /reviews/:id - one review (private notes only for their author). */
 async function get(req, res) {
   const review = await repos.reviews.get(req.params.id);
   if (!review || !canSee(review, req.user)) throw ApiError.notFound('Review');
   res.json({ data: review });
 }
 
+/** POST /reviews - adds a review or private note to a stop (201). */
 async function create(req, res) {
   const data = validate(reviewSchema, req.body);
   if (!(await repos.stops.get(data.stopId))) throw ApiError.validation({ stopId: 'Unknown stop' });
@@ -58,6 +60,7 @@ async function create(req, res) {
   return res.status(201).json({ data: review });
 }
 
+/** PUT /reviews/:id - edits the user's own review. */
 async function update(req, res) {
   const existing = await loadOwnReview(req);
   const changes = validate(reviewSchema, req.body, { partial: true });
@@ -69,6 +72,7 @@ async function update(req, res) {
   res.json({ data: review });
 }
 
+/** DELETE /reviews/:id - deletes the user's own review (204). */
 async function remove(req, res) {
   const existing = await loadOwnReview(req);
   await repos.reviews.delete(existing.id);

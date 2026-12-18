@@ -29,6 +29,7 @@ class TicketsViewModel extends BaseViewModel {
 
   Booking? byId(String id) => _bookings.where((b) => b.id == id).firstOrNull;
 
+  /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load({bool silent = false}) => guard(() async {
         final result = await _repo.getBookings();
         _bookings = result.data;

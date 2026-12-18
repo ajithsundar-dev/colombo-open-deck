@@ -71,16 +71,19 @@ async function checkBooking(b, excludeBookingId) {
   };
 }
 
+/** GET /bookings - the signed-in user's bookings (admins: ?all=true for everyone's). */
 async function list(req, res) {
   const filters = req.user.admin && req.query.all === 'true' ? {} : { userId: req.user.uid };
   const bookings = await repos.bookings.list(filters, 'travelDate');
   res.json({ data: bookings, count: bookings.length });
 }
 
+/** GET /bookings/:id - one of the user's bookings. */
 async function get(req, res) {
   res.json({ data: await loadOwnBooking(req) });
 }
 
+/** POST /bookings - validates, checks seats and issues a ticket code (201). */
 async function create(req, res) {
   const data = validate(bookingSchema, req.body);
 
@@ -105,6 +108,7 @@ async function create(req, res) {
   return res.status(201).json({ data: booking });
 }
 
+/** PUT /bookings/:id - changes date, departure, deck, seats or contact, re-checking seats. */
 async function update(req, res) {
   const existing = await loadOwnBooking(req);
   const changes = validate(bookingSchema, req.body, { partial: true });
@@ -119,6 +123,7 @@ async function update(req, res) {
   res.json({ data: booking });
 }
 
+/** DELETE /bookings/:id - cancels the booking and frees its seats (204). */
 async function remove(req, res) {
   const existing = await loadOwnBooking(req);
   await repos.bookings.delete(existing.id);
