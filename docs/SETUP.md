@@ -20,7 +20,7 @@ Clone the repo: `git clone https://github.com/ajithsundar-dev/colombo-open-deck.
 1. Go to https://console.firebase.google.com and click **Create a project**. Name it `colombo-open-deck`. Google Analytics is optional.
 2. **Build > Authentication > Get started > Sign-in method > Email/Password > Enable > Save.**
 3. **Build > Firestore Database > Create database.** Pick location `asia-south1 (Mumbai)`, start in **production mode**.
-4. In the Firestore **Rules** tab, paste the contents of [`firestore.rules`](../firestore.rules) and click **Publish**.
+4. In the Firestore **Rules** tab, paste the contents of [`backend/firestore.rules`](../backend/firestore.rules) and click **Publish**.
    (The app only talks to the API, never to Firestore directly.)
 
 ## 2. Connect the Flutter app to Firebase (you)
@@ -91,7 +91,7 @@ Automated tests: `flutter test` (28 tests) and `flutter analyze` (no issues).
 5. Click **Deploy**. When it finishes, open the domain shown (like `https://colombo-open-deck-xxxx.vercel.app`)
    with `/health` and `/api/v1/routes` on the end.
 
-(`backend/api/index.js` and `backend/vercel.json` make this work. `render.yaml` is kept for Render, which needs a card.)
+(`backend/api/index.js` and `backend/vercel.json` make this work.)
 
 ## 7. Build the release APK (you)
 
