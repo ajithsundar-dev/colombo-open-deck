@@ -48,24 +48,62 @@ flowchart LR
   (signed-in users, own data), each with GET/POST/PUT/DELETE, Firebase token verification, validation,
   seat-clash detection (409) and JSON errors.
 
+## Live backend
+
+API: **https://colombo-open-deck.vercel.app**. Try [`/health`](https://colombo-open-deck.vercel.app/health)
+and [`/api/v1/routes`](https://colombo-open-deck.vercel.app/api/v1/routes). Signed-in endpoints need a Firebase ID token.
+
 ## Repository layout
 
-| Folder | What it holds |
-| --- | --- |
-| [`backend/`](backend) | Node.js + Express API, Firestore, seed data, tests, Postman collection |
-| [`mobile/`](mobile) | Flutter app |
-| [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step setup: Firebase, emulator, Vercel, release APK |
+```
+colombo-open-deck/
+├── backend/        Node.js + Express REST API (Firestore), deployed on Vercel
+│   ├── api/        Vercel entry point
+│   ├── src/        app code: routes, controllers, repositories, middleware, validators
+│   ├── seed/       Colombo stops, routes and timetable
+│   ├── tests/      API tests
+│   └── postman/    Postman collection
+├── mobile/         Flutter app (MVVM + Provider)
+│   ├── lib/
+│   │   ├── core/          config, theme, errors, Colombo time
+│   │   ├── models/        data classes
+│   │   ├── services/      REST client, Hive storage, sync queue, auth, connectivity
+│   │   ├── repositories/  online/offline data access per feature
+│   │   ├── viewmodels/    screen state and rules
+│   │   ├── views/         screens
+│   │   └── widgets/       custom widgets
+│   ├── test/       unit and widget tests
+│   └── android/    Android project (Firebase config included)
+└── docs/
+    ├── SETUP.md              step-by-step setup and build guide
+    ├── CODE_WALKTHROUGH.md   how data flows through the app
+    └── SUBMISSION.md         how to prepare the zip for submission
+```
 
 ## Quick start
 
-See **[docs/SETUP.md](docs/SETUP.md)**.
-
 ```bash
-cd backend && npm install && npm test          # 14 API tests
-cd mobile && flutter pub get && flutter test   # 28 app tests
+# Backend (needs backend/serviceAccountKey.json and backend/.env, see docs/SETUP.md)
+cd backend
+npm install
+npm run dev            # http://localhost:3000/health
+npm test               # 17 API tests
+
+# App (uses the live API by default)
+cd mobile
+flutter pub get
+flutter run
+flutter test           # 28 unit and widget tests
+
+# Release APK -> mobile/build/app/outputs/flutter-apk/app-release.apk
+flutter build apk --release
+# Point at another backend, e.g. your PC from the emulator:
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api/v1
 ```
+
+Full instructions: **[docs/SETUP.md](docs/SETUP.md)**.
 
 ## Tech stack
 
 Flutter, Provider, Dio, Hive, connectivity_plus, Firebase Auth, qr_flutter, intl ·
-Node.js, Express, firebase-admin, Cloud Firestore · Vercel
+Node.js, Express, firebase-admin, Cloud Firestore · Vercel · Postman
