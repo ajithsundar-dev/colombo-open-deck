@@ -1,6 +1,6 @@
 # Setup guide
 
-Follow these steps in order. Steps marked **(you)** need your own Google/Firebase/Render account.
+Follow these steps in order. Steps marked **(you)** need your own Google/Firebase/Vercel account.
 Total time: about 45 minutes.
 
 ## 0. Tools
@@ -104,12 +104,12 @@ The APK is at `mobile/build/app/outputs/flutter-apk/app-release.apk`.
 
 The brief requires it on **Google Drive**: upload it, then **Share > General access > Anyone with the link > Viewer**,
 and put that link in report Appendix B. Do the same for the demo video (Appendix A) and the slides (Appendix D).
-Install the APK on a real phone or a fresh emulator once to check it opens and talks to the Render API.
+Install the APK on a real phone or a fresh emulator once to check it opens and talks to the Vercel API.
 
 ## 8. Postman
 
 1. Import `backend/postman/ColomboOpenDeck.postman_collection.json`.
-2. Click the collection > **Variables**: set `baseUrl` (local or Render), `firebaseApiKey`
+2. Click the collection > **Variables**: set `baseUrl` (local or Vercel), `firebaseApiKey`
    (Firebase console > Project settings > General > Web API key), `email`, `password`.
 3. Run **0. Sign in** first; it stores the ID token. Then every other request works.
    Admin requests (create/update/delete routes, stops, schedules) need your email in `ADMIN_EMAILS`.

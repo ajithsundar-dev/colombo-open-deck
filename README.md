@@ -54,7 +54,7 @@ flowchart LR
 | --- | --- |
 | [`backend/`](backend) | Node.js + Express API, Firestore, seed data, tests, Postman collection |
 | [`mobile/`](mobile) | Flutter app |
-| [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step setup: Firebase, emulator, Render, release APK |
+| [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step setup: Firebase, emulator, Vercel, release APK |
 
 ## Quick start
 
