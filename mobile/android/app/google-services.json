@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "818148257981",
+    "project_id": "colombo-open-deck",
+    "storage_bucket": "colombo-open-deck.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:818148257981:android:b1f4e1fb4120e727a247d4",
+        "android_client_info": {
+          "package_name": "lk.colomboopendeck.colombo_open_deck"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHSif7WGWk43zmit-rnUYo4fLvweNSMHg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
