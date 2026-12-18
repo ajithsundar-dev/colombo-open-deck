@@ -1,4 +1,9 @@
 /**
+ * @file    Error class carrying an HTTP status and error code.
+ * Layer:   Utility
+ */
+
+/**
  * An error with an HTTP status code and a machine readable code.
  * Thrown from controllers/repositories and turned into JSON by errorHandler.
  */

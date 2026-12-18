@@ -1,3 +1,8 @@
+/**
+ * @file    Verifies the Firebase ID token and checks admin rights.
+ * Layer:   Middleware
+ */
+
 const ApiError = require('../utils/ApiError');
 const { initFirebase } = require('../config/firebase');
 

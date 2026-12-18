@@ -1,3 +1,8 @@
+/**
+ * @file    Router factory: every request needs a signed-in user.
+ * Layer:   Routes
+ */
+
 const express = require('express');
 const asyncHandler = require('../utils/asyncHandler');
 const { requireAuth } = require('../middleware/auth');

@@ -1,3 +1,8 @@
+/**
+ * @file    CRUD over one Firestore collection.
+ * Layer:   Repository (data access)
+ */
+
 const { initFirebase } = require('../config/firebase');
 
 /** CRUD over one Firestore collection. Documents come back as plain objects with an `id`. */

@@ -1,3 +1,8 @@
+/**
+ * @file    Router factory: public reads, admin-only writes.
+ * Layer:   Routes
+ */
+
 const express = require('express');
 const asyncHandler = require('../utils/asyncHandler');
 const { requireAuth, requireAdmin } = require('../middleware/auth');

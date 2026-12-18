@@ -1,3 +1,8 @@
+/**
+ * @file    Turns every error into a JSON error response.
+ * Layer:   Middleware
+ */
+
 const ApiError = require('../utils/ApiError');
 
 function notFound(req, res, next) {

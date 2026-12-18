@@ -1,3 +1,8 @@
+/**
+ * @file    Creates one repository per collection (Firestore or memory).
+ * Layer:   Repository (data access)
+ */
+
 const { FirestoreRepository } = require('./FirestoreRepository');
 const MemoryRepository = require('./MemoryRepository');
 

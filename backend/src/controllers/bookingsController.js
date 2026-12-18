@@ -1,3 +1,8 @@
+/**
+ * @file    Bookings CRUD with seat-clash, date and deck rules.
+ * Layer:   Controller
+ */
+
 const crypto = require('crypto');
 const repos = require('../repositories');
 const ApiError = require('../utils/ApiError');

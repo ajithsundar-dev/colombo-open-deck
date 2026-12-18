@@ -1,3 +1,8 @@
+/**
+ * @file    Reusable list/get/create/update/delete handlers for admin resources.
+ * Layer:   Controller (generic)
+ */
+
 const ApiError = require('../utils/ApiError');
 const { validate } = require('../validators/validate');
 

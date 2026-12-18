@@ -1,3 +1,8 @@
+/**
+ * @file    Routes CRUD; route detail includes stops and departures.
+ * Layer:   Controller
+ */
+
 const repos = require('../repositories');
 const ApiError = require('../utils/ApiError');
 const crudController = require('./crudController');

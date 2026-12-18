@@ -1,3 +1,8 @@
+/**
+ * @file    Reviews/notes CRUD; private notes visible only to their author.
+ * Layer:   Controller
+ */
+
 const repos = require('../repositories');
 const ApiError = require('../utils/ApiError');
 const { validate } = require('../validators/validate');

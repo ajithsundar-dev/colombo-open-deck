@@ -1,3 +1,8 @@
+/**
+ * @file    Small schema validator used by the controllers.
+ * Layer:   Validation
+ */
+
 const ApiError = require('../utils/ApiError');
 
 /**

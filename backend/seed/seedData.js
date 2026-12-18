@@ -1,4 +1,9 @@
 /**
+ * @file    Real Colombo stops, three routes and their timetable.
+ * Layer:   Seed data
+ */
+
+/**
  * Seed data: real Colombo stops (coordinates from OpenStreetMap) and three sample routes.
  * Opening hours and fees are typical values for demonstration; riders are told to check on site.
  */

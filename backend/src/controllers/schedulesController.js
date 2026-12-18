@@ -1,3 +1,8 @@
+/**
+ * @file    Timetable CRUD and seat availability.
+ * Layer:   Controller
+ */
+
 const repos = require('../repositories');
 const ApiError = require('../utils/ApiError');
 const crudController = require('./crudController');

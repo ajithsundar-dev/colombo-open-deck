@@ -1,3 +1,8 @@
+/**
+ * @file    Creates the Express app: security middleware, /health, /api/v1 and error handling.
+ * Layer:   App setup
+ */
+
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');

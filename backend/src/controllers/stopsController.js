@@ -1,3 +1,8 @@
+/**
+ * @file    Stops CRUD with search and category filter.
+ * Layer:   Controller
+ */
+
 const repos = require('../repositories');
 const crudController = require('./crudController');
 const { stopSchema } = require('../validators/schemas');

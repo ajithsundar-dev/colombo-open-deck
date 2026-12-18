@@ -1,4 +1,9 @@
 /**
+ * @file    Loads the Colombo seed data into Firestore (npm run seed).
+ * Layer:   Seed script
+ */
+
+/**
  * Loads the seed data into Firestore. Safe to run more than once: documents use fixed ids.
  *   npm run seed
  */

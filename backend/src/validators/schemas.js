@@ -1,3 +1,8 @@
+/**
+ * @file    Field rules for routes, stops, schedules, bookings and reviews.
+ * Layer:   Validation
+ */
+
 const { DATE, TIME } = require('./validate');
 
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];

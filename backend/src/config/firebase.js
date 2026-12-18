@@ -1,3 +1,8 @@
+/**
+ * @file    Initialises firebase-admin from the service-account credentials.
+ * Layer:   Config
+ */
+
 const admin = require('firebase-admin');
 
 let initialised = false;

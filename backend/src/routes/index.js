@@ -1,3 +1,8 @@
+/**
+ * @file    Maps /api/v1 URLs to controllers.
+ * Layer:   Routes
+ */
+
 const express = require('express');
 const asyncHandler = require('../utils/asyncHandler');
 const adminResource = require('./adminResource');

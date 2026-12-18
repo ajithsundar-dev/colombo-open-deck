@@ -1,3 +1,8 @@
+/**
+ * @file    Starts the HTTP server on PORT for local development.
+ * Layer:   Entry point (local)
+ */
+
 require('dotenv').config();
 const createApp = require('./app');
 

@@ -1,3 +1,8 @@
+/**
+ * @file    In-memory CRUD with the same interface, used by tests.
+ * Layer:   Repository (data access)
+ */
+
 const crypto = require('crypto');
 const { sortBy } = require('./FirestoreRepository');
 
