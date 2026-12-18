@@ -33,7 +33,7 @@ flowchart LR
     S[SyncService] --> R
     C[Connectivity] --> S
   end
-  API -- HTTPS + Firebase ID token --> E[Express REST API<br/>Render]
+  API -- HTTPS + Firebase ID token --> E[Express REST API<br/>Vercel serverless]
   E --> F[(Cloud Firestore)]
   App -- sign in --> A[Firebase Auth]
   E -- verify token --> A
@@ -61,11 +61,11 @@ flowchart LR
 See **[docs/SETUP.md](docs/SETUP.md)**.
 
 ```bash
-cd backend && npm install && npm test          # 13 API tests
+cd backend && npm install && npm test          # 14 API tests
 cd mobile && flutter pub get && flutter test   # 28 app tests
 ```
 
 ## Tech stack
 
 Flutter, Provider, Dio, Hive, connectivity_plus, Firebase Auth, qr_flutter, intl ·
-Node.js, Express, firebase-admin, Cloud Firestore · Render
+Node.js, Express, firebase-admin, Cloud Firestore · Vercel

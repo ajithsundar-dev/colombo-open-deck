@@ -79,21 +79,25 @@ Automated tests: `flutter test` (28 tests) and `flutter analyze` (no issues).
 4. Make a booking and add a note while offline. They appear with "Pending sync".
 5. Turn Airplane mode off. Within a few seconds the badge shows **Syncing… > Synced**, the booking gets its ticket code and QR.
 
-## 6. Deploy the API to Render (you)
+## 6. Put the API online with Vercel (you, free, no card)
 
-1. Push the repo to GitHub (already done).
-2. https://dashboard.render.com > **New > Blueprint** > connect GitHub > pick `colombo-open-deck`. Render reads [`render.yaml`](../render.yaml).
-3. When asked for environment variables:
-   - `FIREBASE_SERVICE_ACCOUNT`: open `serviceAccountKey.json`, copy **all** of it and paste. (Render accepts multi-line values.)
-   - `ADMIN_EMAILS`: your email.
-4. Wait for "Live", then open `https://<your-service>.onrender.com/health`.
-5. Free Render services sleep after 15 minutes idle; the first request can take ~50 seconds. Open `/health` in a browser just before your demo.
+1. Go to https://vercel.com/signup and choose **Continue with GitHub** (Hobby plan).
+2. **Add New... > Project**, find `colombo-open-deck`, click **Import**.
+3. **Root Directory**: click **Edit**, choose `backend`, **Continue**. Framework Preset: **Other**.
+4. Open **Environment Variables** and add:
+   - `FIREBASE_SERVICE_ACCOUNT` = the whole contents of `serviceAccountKey.json`
+     (PowerShell: `Get-Content C:\dev\colombo-open-deck\backend\serviceAccountKey.json -Raw | Set-Clipboard`, then Ctrl+V)
+   - `ADMIN_EMAILS` = your email
+5. Click **Deploy**. When it finishes, open the domain shown (like `https://colombo-open-deck-xxxx.vercel.app`)
+   with `/health` and `/api/v1/routes` on the end.
+
+(`backend/api/index.js` and `backend/vercel.json` make this work. `render.yaml` is kept for Render, which needs a card.)
 
 ## 7. Build the release APK (you)
 
 ```bash
 cd mobile
-flutter build apk --release --dart-define=API_BASE_URL=https://<your-service>.onrender.com/api/v1
+flutter build apk --release --dart-define=API_BASE_URL=https://<your-project>.vercel.app/api/v1
 ```
 
 The APK is at `mobile/build/app/outputs/flutter-apk/app-release.apk`.
