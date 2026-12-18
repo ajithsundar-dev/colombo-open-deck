@@ -39,6 +39,24 @@ flowchart LR
   E -- verify token --> A
 ```
 
+### Layers and where they live
+
+| Layer (MVVM / client-server) | Folder | Responsibility |
+| --- | --- | --- |
+| View | `mobile/lib/views/`, `mobile/lib/widgets/` | Draw the UI, forward user actions; no data access |
+| ViewModel | `mobile/lib/viewmodels/` | Screen state (`ChangeNotifier`), validation, calls repositories |
+| Repository | `mobile/lib/repositories/` | Single source of truth per feature: API when online, Hive when offline |
+| Service | `mobile/lib/services/` | One external system each: REST (`api/`), Hive (`hive/`), Firebase Auth, connectivity, sync |
+| Model | `mobile/lib/models/` | Plain data classes with JSON mapping |
+| Core | `mobile/lib/core/` | Config, theme, error types, helpers |
+| API routes | `backend/src/routes/` | URL → controller, auth rules |
+| Controllers | `backend/src/controllers/` | Request handling and business rules |
+| Data access | `backend/src/repositories/` | Firestore reads and writes |
+| Cross-cutting | `backend/src/middleware/`, `validators/`, `utils/` | Auth, errors, validation |
+
+Every source file starts with a short header naming its layer and purpose.
+Naming: Dart files `snake_case.dart`, classes `PascalCase`; JS modules `camelCase.js`, class modules `PascalCase.js`.
+
 - **Offline first:** every read is cached in Hive. Writes made offline go into a persistent queue,
   shown by the sync badge, and are replayed in order when connectivity returns. A `clientRef` on each
   queued create stops duplicates if a retry happens.
