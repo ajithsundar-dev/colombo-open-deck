@@ -47,13 +47,13 @@ Root directory `backend`, framework preset **Other**, environment variables
 
 ## Endpoints (`/api/v1`)
 
-| Resource | GET | POST / PUT / DELETE | Notes |
-| --- | --- | --- | --- |
-| `/routes` | public | admin | `?search=` also matches stop names; `GET /routes/:id` includes stops and departures |
-| `/stops` | public | admin | `?category=`, `?search=` |
-| `/schedules` | public | admin | `?routeId=`; `GET /schedules/:id/availability?date=YYYY-MM-DD` |
-| `/bookings` | signed in (own) | signed in (own) | seat clash returns 409; `clientRef` makes offline retries safe |
-| `/reviews` | signed in | signed in (own) | `?stopId=`, `?mine=true`; private notes only visible to the author |
+| Resource     | GET             | POST / PUT / DELETE | Notes                                                                               |
+| ------------ | --------------- | ------------------- | ----------------------------------------------------------------------------------- |
+| `/routes`    | public          | admin               | `?search=` also matches stop names; `GET /routes/:id` includes stops and departures |
+| `/stops`     | public          | admin               | `?category=`, `?search=`                                                            |
+| `/schedules` | public          | admin               | `?routeId=`; `GET /schedules/:id/availability?date=YYYY-MM-DD`                      |
+| `/bookings`  | signed in (own) | signed in (own)     | seat clash returns 409; `clientRef` makes offline retries safe                      |
+| `/reviews`   | signed in       | signed in (own)     | `?stopId=`, `?mine=true`; private notes only visible to the author                  |
 
 Auth: send `Authorization: Bearer <Firebase ID token>`. Admins are emails in `ADMIN_EMAILS`
 or users with the `admin: true` custom claim.

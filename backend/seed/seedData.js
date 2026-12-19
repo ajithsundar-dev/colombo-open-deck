@@ -32,7 +32,10 @@ const stops = [
     story:
       'Dating from the Dutch colonial era of the late 1600s, this is believed to be the oldest building in the Fort area. ' +
       'It once treated sailors and officials of the Dutch East India Company and is now a restored courtyard of cafes and boutiques.',
-    tips: ['Good stop for lunch or a cold drink', 'Ministry of Crab and other restaurants need bookings in the evening'],
+    tips: [
+      'Good stop for lunch or a cold drink',
+      'Ministry of Crab and other restaurants need bookings in the evening',
+    ],
   },
   {
     id: 'red-mosque',
@@ -234,8 +237,24 @@ const schedules = [
     upperSeats: 30,
     lowerSeats: 24,
   })),
-  { id: 'ss-1700', routeId: 'sunset-seafront', departureTime: '17:00', days: ALL_DAYS, busNumber: 'COD-05', upperSeats: 30, lowerSeats: 24 },
-  { id: 'ss-1745', routeId: 'sunset-seafront', departureTime: '17:45', days: ['fri', 'sat', 'sun'], busNumber: 'COD-06', upperSeats: 30, lowerSeats: 24 },
+  {
+    id: 'ss-1700',
+    routeId: 'sunset-seafront',
+    departureTime: '17:00',
+    days: ALL_DAYS,
+    busNumber: 'COD-05',
+    upperSeats: 30,
+    lowerSeats: 24,
+  },
+  {
+    id: 'ss-1745',
+    routeId: 'sunset-seafront',
+    departureTime: '17:45',
+    days: ['fri', 'sat', 'sun'],
+    busNumber: 'COD-06',
+    upperSeats: 30,
+    lowerSeats: 24,
+  },
 ];
 
 module.exports = { stops, routes, schedules };

@@ -51,7 +51,10 @@ test('lists routes and searches by stop name', async () => {
   const all = await request(app).get('/api/v1/routes');
   assert.equal(all.body.count, 3);
   const res = await request(app).get('/api/v1/routes?search=gangaramaya');
-  assert.deepEqual(res.body.data.map((r) => r.id), ['city-temples']);
+  assert.deepEqual(
+    res.body.data.map((r) => r.id),
+    ['city-temples']
+  );
 });
 
 test('route detail includes ordered stops and departures', async () => {
@@ -68,7 +71,13 @@ test('unknown resource returns 404 JSON', async () => {
 });
 
 test('admin endpoints reject normal users and accept admins', async () => {
-  const body = { name: 'Beira Lake', category: 'park', story: 'A lake in the heart of the city.', lat: 6.92, lng: 79.85 };
+  const body = {
+    name: 'Beira Lake',
+    category: 'park',
+    story: 'A lake in the heart of the city.',
+    lat: 6.92,
+    lng: 79.85,
+  };
   assert.equal((await request(app).post('/api/v1/stops').send(body)).status, 401);
   assert.equal((await request(app).post('/api/v1/stops').set(USER).send(body)).status, 403);
   const created = await request(app).post('/api/v1/stops').set(ADMIN).send(body);
@@ -114,7 +123,10 @@ test('other users cannot see a booking', async () => {
 
 test('double booking a seat returns 409 and availability reflects it', async () => {
   await request(app).post('/api/v1/bookings').set(USER).send(bookingBody());
-  const clash = await request(app).post('/api/v1/bookings').set(OTHER).send(bookingBody({ passengers: 1, seats: ['U2'] }));
+  const clash = await request(app)
+    .post('/api/v1/bookings')
+    .set(OTHER)
+    .send(bookingBody({ passengers: 1, seats: ['U2'] }));
   assert.equal(clash.status, 409);
   const avail = await request(app).get(`/api/v1/schedules/hl-0830/availability?date=${futureDate()}`);
   assert.deepEqual(avail.body.data.takenSeats.sort(), ['U1', 'U2']);
@@ -122,11 +134,20 @@ test('double booking a seat returns 409 and availability reflects it', async () 
 });
 
 test('booking rules: past dates, seat count, deck and running days', async () => {
-  const past = await request(app).post('/api/v1/bookings').set(USER).send(bookingBody({ travelDate: '2020-01-01' }));
+  const past = await request(app)
+    .post('/api/v1/bookings')
+    .set(USER)
+    .send(bookingBody({ travelDate: '2020-01-01' }));
   assert.equal(past.status, 422);
-  const count = await request(app).post('/api/v1/bookings').set(USER).send(bookingBody({ seats: ['U1'] }));
+  const count = await request(app)
+    .post('/api/v1/bookings')
+    .set(USER)
+    .send(bookingBody({ seats: ['U1'] }));
   assert.equal(count.status, 422);
-  const deck = await request(app).post('/api/v1/bookings').set(USER).send(bookingBody({ seats: ['L1', 'L2'] }));
+  const deck = await request(app)
+    .post('/api/v1/bookings')
+    .set(USER)
+    .send(bookingBody({ seats: ['L1', 'L2'] }));
   assert.equal(deck.status, 422);
 
   // ss-1745 only runs Fri-Sun: find the next weekday

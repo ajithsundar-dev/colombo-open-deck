@@ -46,8 +46,11 @@ async function list(req, res) {
     const matchingStopIds = new Set(stops.filter((s) => s.name.toLowerCase().includes(search)).map((s) => s.id));
     routes = routes.filter(
       (r) =>
-        [r.name, r.code, r.description].some((v) => String(v || '').toLowerCase().includes(search)) ||
-        (r.stopIds || []).some((id) => matchingStopIds.has(id))
+        [r.name, r.code, r.description].some((v) =>
+          String(v || '')
+            .toLowerCase()
+            .includes(search)
+        ) || (r.stopIds || []).some((id) => matchingStopIds.has(id))
     );
   }
   res.json({ data: routes, count: routes.length });

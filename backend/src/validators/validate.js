@@ -27,10 +27,14 @@ function checkValue(field, value, rule) {
 
   const size = typeof value === 'string' || Array.isArray(value) ? value.length : value;
   if (rule.min !== undefined && size < rule.min) {
-    return typeof value === 'number' ? `${field} must be at least ${rule.min}` : `${field} must have at least ${rule.min} characters/items`;
+    return typeof value === 'number'
+      ? `${field} must be at least ${rule.min}`
+      : `${field} must have at least ${rule.min} characters/items`;
   }
   if (rule.max !== undefined && size > rule.max) {
-    return typeof value === 'number' ? `${field} must be at most ${rule.max}` : `${field} must have at most ${rule.max} characters/items`;
+    return typeof value === 'number'
+      ? `${field} must be at most ${rule.max}`
+      : `${field} must have at most ${rule.max} characters/items`;
   }
   if (rule.enum && !rule.enum.includes(value)) return `${field} must be one of: ${rule.enum.join(', ')}`;
   if (rule.pattern && !rule.pattern.test(value)) return rule.patternMessage || `${field} has an invalid format`;

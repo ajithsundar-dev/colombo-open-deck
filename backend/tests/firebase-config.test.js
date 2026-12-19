@@ -2,7 +2,12 @@ const { test, afterEach } = require('node:test');
 const assert = require('node:assert/strict');
 const { readServiceAccount } = require('../src/config/firebase');
 
-const sample = { type: 'service_account', project_id: 'p', client_email: 'a@p.iam.gserviceaccount.com', private_key: '-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n' };
+const sample = {
+  type: 'service_account',
+  project_id: 'p',
+  client_email: 'a@p.iam.gserviceaccount.com',
+  private_key: '-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n',
+};
 
 afterEach(() => delete process.env.FIREBASE_SERVICE_ACCOUNT);
 

@@ -21,7 +21,11 @@ const routeSchema = {
 
 const stopSchema = {
   name: { type: 'string', required: true, min: 2, max: 80 },
-  category: { type: 'string', required: true, enum: ['landmark', 'temple', 'park', 'museum', 'market', 'beach', 'shopping', 'heritage'] },
+  category: {
+    type: 'string',
+    required: true,
+    enum: ['landmark', 'temple', 'park', 'museum', 'market', 'beach', 'shopping', 'heritage'],
+  },
   story: { type: 'string', required: true, min: 10, max: 4000 },
   imageUrl: { type: 'string', pattern: /^https?:\/\//, patternMessage: 'imageUrl must be an http(s) URL' },
   lat: { type: 'number', required: true, min: -90, max: 90 },
@@ -45,9 +49,20 @@ const bookingSchema = {
   travelDate: { type: 'string', required: true, pattern: DATE, patternMessage: 'travelDate must be YYYY-MM-DD' },
   deck: { type: 'string', required: true, enum: ['upper', 'lower'] },
   passengers: { type: 'integer', required: true, min: 1, max: 8 },
-  seats: { type: 'array', required: true, min: 1, max: 8, items: { type: 'string', pattern: /^[UL]\d{1,2}$/, patternMessage: 'seat ids look like U1 or L12' } },
+  seats: {
+    type: 'array',
+    required: true,
+    min: 1,
+    max: 8,
+    items: { type: 'string', pattern: /^[UL]\d{1,2}$/, patternMessage: 'seat ids look like U1 or L12' },
+  },
   contactName: { type: 'string', required: true, min: 2, max: 80 },
-  contactPhone: { type: 'string', required: true, pattern: /^\+?\d{9,15}$/, patternMessage: 'contactPhone must be 9-15 digits, optionally starting with +' },
+  contactPhone: {
+    type: 'string',
+    required: true,
+    pattern: /^\+?\d{9,15}$/,
+    patternMessage: 'contactPhone must be 9-15 digits, optionally starting with +',
+  },
   clientRef: { type: 'string', max: 64 },
 };
 

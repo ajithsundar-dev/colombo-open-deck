@@ -24,7 +24,11 @@ function crudController(repo, schema, label, options = {}) {
       const search = (req.query.search || '').toString().trim().toLowerCase();
       if (search) {
         items = items.filter((item) =>
-          searchFields.some((f) => String(item[f] || '').toLowerCase().includes(search))
+          searchFields.some((f) =>
+            String(item[f] || '')
+              .toLowerCase()
+              .includes(search)
+          )
         );
       }
       res.json({ data: items, count: items.length });
