@@ -45,13 +45,20 @@ class DeckSeatPicker extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(deck == 'upper' ? Icons.wb_sunny_outlined : Icons.airline_seat_recline_normal,
-                      color: scheme.outline, size: 20),
+                  Icon(
+                    deck == 'upper' ? Icons.wb_sunny_outlined : Icons.airline_seat_recline_normal,
+                    color: scheme.outline,
+                    size: 20,
+                  ),
                   Text(
                     deck == 'upper' ? 'OPEN TOP DECK · FRONT' : 'LOWER DECK · FRONT',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.outline, letterSpacing: 1.2),
                   ),
-                  Icon(deck == 'upper' ? Icons.camera_alt_outlined : Icons.trip_origin, color: scheme.outline, size: 20),
+                  Icon(
+                    deck == 'upper' ? Icons.camera_alt_outlined : Icons.trip_origin,
+                    color: scheme.outline,
+                    size: 20,
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -94,8 +101,8 @@ class DeckSeatPicker extends StatelessWidget {
     final bg = isSelected
         ? scheme.primary
         : isTaken
-            ? scheme.outlineVariant.withValues(alpha: 0.5)
-            : scheme.surfaceContainerHighest;
+        ? scheme.outlineVariant.withValues(alpha: 0.5)
+        : scheme.surfaceContainerHighest;
     final fg = isSelected ? scheme.onPrimary : (isTaken ? scheme.outline : scheme.onSurface);
 
     return Padding(
@@ -103,7 +110,12 @@ class DeckSeatPicker extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: isSelected,
-        label: 'Seat $id ${isTaken ? 'taken' : isSelected ? 'selected' : 'available'}',
+        label:
+            'Seat $id ${isTaken
+                ? 'taken'
+                : isSelected
+                ? 'selected'
+                : 'available'}',
         child: Material(
           color: bg,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(12), bottom: Radius.circular(6)),
@@ -117,7 +129,10 @@ class DeckSeatPicker extends StatelessWidget {
               child: Center(
                 child: isTaken
                     ? Icon(Icons.close, size: 18, color: fg)
-                    : Text(id, style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: 12)),
+                    : Text(
+                        id,
+                        style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: 12),
+                      ),
               ),
             ),
           ),
@@ -127,16 +142,16 @@ class DeckSeatPicker extends StatelessWidget {
   }
 
   Widget _legend(BuildContext context, Color colour, String label, {IconData? icon}) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 16,
-            height: 16,
-            decoration: BoxDecoration(color: colour, borderRadius: BorderRadius.circular(4)),
-            child: icon == null ? null : Icon(icon, size: 12),
-          ),
-          const SizedBox(width: 6),
-          Text(label, style: Theme.of(context).textTheme.bodySmall),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 16,
+        height: 16,
+        decoration: BoxDecoration(color: colour, borderRadius: BorderRadius.circular(4)),
+        child: icon == null ? null : Icon(icon, size: 12),
+      ),
+      const SizedBox(width: 6),
+      Text(label, style: Theme.of(context).textTheme.bodySmall),
+    ],
+  );
 }

@@ -28,8 +28,7 @@ class ConnectivityService {
     });
   }
 
-  bool _hasConnection(List<ConnectivityResult> results) =>
-      results.any((r) => r != ConnectivityResult.none);
+  bool _hasConnection(List<ConnectivityResult> results) => results.any((r) => r != ConnectivityResult.none);
 
   void dispose() {
     _sub?.cancel();

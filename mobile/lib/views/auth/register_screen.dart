@@ -51,50 +51,56 @@ class _RegisterScreenState extends State<RegisterScreen> {
           padding: const EdgeInsets.all(24),
           child: Form(
             key: _formKey,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              TextFormField(
-                controller: _name,
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: 'Full name', prefixIcon: Icon(Icons.person_outline)),
-                validator: AuthViewModel.validateName,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _email,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
-                validator: AuthViewModel.validateEmail,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _password,
-                obscureText: true,
-                textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Password',
-                  helperText: 'At least 6 characters',
-                  prefixIcon: Icon(Icons.lock_outline),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  controller: _name,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(labelText: 'Full name', prefixIcon: Icon(Icons.person_outline)),
+                  validator: AuthViewModel.validateName,
                 ),
-                validator: AuthViewModel.validatePassword,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _confirm,
-                obscureText: true,
-                onFieldSubmitted: (_) => _submit(),
-                decoration: const InputDecoration(labelText: 'Confirm password', prefixIcon: Icon(Icons.lock_outline)),
-                validator: (v) => v != _password.text ? 'Passwords do not match' : null,
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: vm.busy ? null : _submit,
-                child: vm.busy
-                    ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Create account'),
-              ),
-            ]),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
+                  validator: AuthViewModel.validateEmail,
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _password,
+                  obscureText: true,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    labelText: 'Password',
+                    helperText: 'At least 6 characters',
+                    prefixIcon: Icon(Icons.lock_outline),
+                  ),
+                  validator: AuthViewModel.validatePassword,
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _confirm,
+                  obscureText: true,
+                  onFieldSubmitted: (_) => _submit(),
+                  decoration: const InputDecoration(
+                    labelText: 'Confirm password',
+                    prefixIcon: Icon(Icons.lock_outline),
+                  ),
+                  validator: (v) => v != _password.text ? 'Passwords do not match' : null,
+                ),
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: vm.busy ? null : _submit,
+                  child: vm.busy
+                      ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Text('Create account'),
+                ),
+              ],
+            ),
           ),
         ),
       ),

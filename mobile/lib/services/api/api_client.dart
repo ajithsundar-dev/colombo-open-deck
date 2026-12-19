@@ -11,21 +11,22 @@ typedef TokenProvider = Future<String?> Function();
 /// Thin wrapper over Dio: base URL, timeouts, Firebase ID token header,
 /// and conversion of every failure into an [AppException].
 class ApiClient {
-  ApiClient({required String baseUrl, required TokenProvider tokenProvider, Dio? dio})
-      : _dio = dio ?? Dio() {
+  ApiClient({required String baseUrl, required TokenProvider tokenProvider, Dio? dio}) : _dio = dio ?? Dio() {
     _dio.options
       ..baseUrl = baseUrl
       ..connectTimeout = AppConfig.connectTimeout
       ..receiveTimeout = AppConfig.receiveTimeout
       ..contentType = Headers.jsonContentType;
 
-    _dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) async {
-        final token = await tokenProvider();
-        if (token != null) options.headers['Authorization'] = 'Bearer $token';
-        handler.next(options);
-      },
-    ));
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          final token = await tokenProvider();
+          if (token != null) options.headers['Authorization'] = 'Bearer $token';
+          handler.next(options);
+        },
+      ),
+    );
   }
 
   final Dio _dio;

@@ -20,9 +20,9 @@ class MyNotesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
-        create: (c) => ReviewsViewModel(c.read(), c.read())..load(),
-        child: _MyNotesView(stops: stops),
-      );
+    create: (c) => ReviewsViewModel(c.read(), c.read())..load(),
+    child: _MyNotesView(stops: stops),
+  );
 }
 
 class _MyNotesView extends StatelessWidget {
@@ -51,42 +51,50 @@ class _MyNotesView extends StatelessWidget {
     final vm = context.watch<ReviewsViewModel>();
     return Scaffold(
       appBar: AppBar(title: const Text('My notes & reviews')),
-      body: Column(children: [
-        CachedDataBanner(visible: vm.fromCache, cachedAt: vm.cachedAt),
-        Expanded(child: Builder(builder: (context) {
-          if (vm.isLoading && vm.reviews.isEmpty) return const LoadingView();
-          if (vm.hasError && vm.reviews.isEmpty) return ErrorView(message: vm.error!, onRetry: vm.load);
-          if (vm.reviews.isEmpty) {
-            return const EmptyView(
-              icon: Icons.edit_note,
-              title: 'No notes yet',
-              subtitle: 'Open a stop in Explore and tap "Add note".',
-            );
-          }
-          return RefreshIndicator(
-            onRefresh: () => vm.load(silent: true),
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              itemCount: vm.reviews.length,
-              itemBuilder: (context, i) {
-                final r = vm.reviews[i];
-                final stopName = stops.byId(r.stopId)?.name ?? r.stopId;
-                return ReviewTile(
-                  review: r,
-                  subtitle: stopName,
-                  onEdit: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => ChangeNotifierProvider.value(
-                      value: vm,
-                      child: ReviewFormScreen(stopId: r.stopId, stopName: stopName, existing: r),
-                    ),
-                  )),
-                  onDelete: () => _delete(context, r),
+      body: Column(
+        children: [
+          CachedDataBanner(visible: vm.fromCache, cachedAt: vm.cachedAt),
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                if (vm.isLoading && vm.reviews.isEmpty) return const LoadingView();
+                if (vm.hasError && vm.reviews.isEmpty) return ErrorView(message: vm.error!, onRetry: vm.load);
+                if (vm.reviews.isEmpty) {
+                  return const EmptyView(
+                    icon: Icons.edit_note,
+                    title: 'No notes yet',
+                    subtitle: 'Open a stop in Explore and tap "Add note".',
+                  );
+                }
+                return RefreshIndicator(
+                  onRefresh: () => vm.load(silent: true),
+                  child: ListView.builder(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    itemCount: vm.reviews.length,
+                    itemBuilder: (context, i) {
+                      final r = vm.reviews[i];
+                      final stopName = stops.byId(r.stopId)?.name ?? r.stopId;
+                      return ReviewTile(
+                        review: r,
+                        subtitle: stopName,
+                        onEdit: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => ChangeNotifierProvider.value(
+                              value: vm,
+                              child: ReviewFormScreen(stopId: r.stopId, stopName: stopName, existing: r),
+                            ),
+                          ),
+                        ),
+                        onDelete: () => _delete(context, r),
+                      );
+                    },
+                  ),
                 );
               },
             ),
-          );
-        })),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 }

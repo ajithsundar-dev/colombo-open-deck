@@ -51,7 +51,10 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
         queued = await repo.delete(booking);
       }
       if (!mounted) return;
-      showSnack(context, queued ? 'Cancelled offline. The server will be updated when you are online.' : 'Booking cancelled');
+      showSnack(
+        context,
+        queued ? 'Cancelled offline. The server will be updated when you are online.' : 'Booking cancelled',
+      );
       Navigator.of(context).pop();
     } catch (e) {
       if (mounted) showSnack(context, e.toString(), error: true);
@@ -90,8 +93,9 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                   tooltip: 'Edit booking',
                   onPressed: b.syncState == BookingSyncState.failed
                       ? null
-                      : () => Navigator.of(context)
-                          .push(MaterialPageRoute(builder: (_) => BookingFormScreen(editing: b))),
+                      : () =>
+                            Navigator.of(context)
+                                .push(MaterialPageRoute(builder: (_) => BookingFormScreen(editing: b))),
                   icon: const Icon(Icons.edit_outlined),
                 ),
             ],
@@ -101,11 +105,13 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
             children: [
               TicketQRCard(booking: b),
               const SizedBox(height: 12),
-              Row(children: [
-                Icon(Icons.offline_bolt_outlined, size: 18, color: Theme.of(context).colorScheme.primary),
-                const SizedBox(width: 6),
-                const Expanded(child: Text('This ticket is stored on your phone and works without internet.')),
-              ]),
+              Row(
+                children: [
+                  Icon(Icons.offline_bolt_outlined, size: 18, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 6),
+                  const Expanded(child: Text('This ticket is stored on your phone and works without internet.')),
+                ],
+              ),
               const SizedBox(height: 24),
               if (b.isUpcoming || b.syncState == BookingSyncState.failed)
                 OutlinedButton.icon(

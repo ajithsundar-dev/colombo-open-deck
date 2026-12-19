@@ -7,10 +7,10 @@ void main() {
   final options = RequestOptions(path: '/bookings');
 
   DioException response(int status, Object? body) => DioException(
-        requestOptions: options,
-        type: DioExceptionType.badResponse,
-        response: Response(requestOptions: options, statusCode: status, data: body),
-      );
+    requestOptions: options,
+    type: DioExceptionType.badResponse,
+    response: Response(requestOptions: options, statusCode: status, data: body),
+  );
 
   test('connection errors become NetworkException', () {
     final e = ApiClient.mapDioError(DioException(requestOptions: options, type: DioExceptionType.connectionError));
@@ -24,28 +24,36 @@ void main() {
   });
 
   test('422 keeps the server message and field errors', () {
-    final e = ApiClient.mapDioError(response(422, {
-      'error': {
-        'code': 'VALIDATION_FAILED',
-        'message': 'Some fields are invalid',
-        'details': {'seats': 'Pick one seat per passenger'},
-      },
-    })) as ApiException;
+    final e = ApiClient.mapDioError(
+      response(422, {
+        'error': {
+          'code': 'VALIDATION_FAILED',
+          'message': 'Some fields are invalid',
+          'details': {'seats': 'Pick one seat per passenger'},
+        },
+      }),
+    ) as ApiException;
     expect(e.isValidation, isTrue);
     expect(e.fieldErrors['seats'], 'Pick one seat per passenger');
     expect(e.isPermanent, isTrue);
   });
 
   test('409 is a conflict', () {
-    final e = ApiClient.mapDioError(response(409, {'error': {'code': 'CONFLICT', 'message': 'Seats already booked: U2'}}))
-        as ApiException;
+    final e = ApiClient.mapDioError(
+      response(409, {
+        'error': {'code': 'CONFLICT', 'message': 'Seats already booked: U2'},
+      }),
+    ) as ApiException;
     expect(e.isConflict, isTrue);
     expect(e.message, 'Seats already booked: U2');
   });
 
   test('401 is retried later rather than dropped from the queue', () {
-    final e = ApiClient.mapDioError(response(401, {'error': {'code': 'UNAUTHORIZED', 'message': 'Invalid auth token'}}))
-        as ApiException;
+    final e = ApiClient.mapDioError(
+      response(401, {
+        'error': {'code': 'UNAUTHORIZED', 'message': 'Invalid auth token'},
+      }),
+    ) as ApiException;
     expect(e.isUnauthorized, isTrue);
     expect(e.isPermanent, isFalse);
   });

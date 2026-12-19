@@ -100,8 +100,7 @@ void main() {
     });
 
     test('drops permanently rejected operations and reports them', () async {
-      final handler = FakeHandler()
-        ..failWith = const ApiException('Seats already booked: U2', statusCode: 409);
+      final handler = FakeHandler()..failWith = const ApiException('Seats already booked: U2', statusCode: 409);
       final sync = SyncService(queue: queue, connectivity: FakeConnectivity(), handlers: {SyncEntity.booking: handler});
       await queue.enqueueCreate(SyncEntity.booking, 'local-a', {});
       await sync.sync();

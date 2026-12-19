@@ -53,8 +53,8 @@ class _RouteDetailView extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'book-route',
-        onPressed: () => Navigator.of(context)
-            .push(MaterialPageRoute(builder: (_) => BookingFormScreen(initialRouteId: route.id))),
+        onPressed: () =>
+            Navigator.of(context).push(MaterialPageRoute(builder: (_) => BookingFormScreen(initialRouteId: route.id))),
         icon: const Icon(Icons.event_seat),
         label: const Text('Book this route'),
       ),
@@ -66,39 +66,51 @@ class _RouteDetailView extends StatelessWidget {
             CachedDataBanner(visible: vm.fromCache, cachedAt: vm.cachedAt),
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(route.description, style: theme.textTheme.bodyLarge),
-                const SizedBox(height: 12),
-                Row(children: [
-                  _Stat(icon: Icons.timer_outlined, label: 'Duration', value: '${route.durationMinutes} min'),
-                  _Stat(icon: Icons.event_seat, label: 'Lower deck', value: lkr.format(route.fareLower)),
-                  _Stat(icon: Icons.wb_sunny_outlined, label: 'Upper deck', value: lkr.format(route.fareUpper)),
-                ]),
-              ]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(route.description, style: theme.textTheme.bodyLarge),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      _Stat(icon: Icons.timer_outlined, label: 'Duration', value: '${route.durationMinutes} min'),
+                      _Stat(icon: Icons.event_seat, label: 'Lower deck', value: lkr.format(route.fareLower)),
+                      _Stat(icon: Icons.wb_sunny_outlined, label: 'Upper deck', value: lkr.format(route.fareUpper)),
+                    ],
+                  ),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text("Today's departures", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              child: Text(
+                "Today's departures",
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(16),
               child: vm.todaysDepartures.isEmpty
                   ? const Text('No departures today on this route.')
-                  : Wrap(spacing: 8, runSpacing: 8, children: [
-                      for (final s in vm.todaysDepartures)
-                        Chip(
-                          avatar: Icon(
-                            s.id == next?.id ? Icons.directions_bus : Icons.schedule,
-                            size: 16,
-                            color: s.id == next?.id ? Colors.white : null,
+                  : Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final s in vm.todaysDepartures)
+                          Chip(
+                            avatar: Icon(
+                              s.id == next?.id ? Icons.directions_bus : Icons.schedule,
+                              size: 16,
+                              color: s.id == next?.id ? Colors.white : null,
+                            ),
+                            backgroundColor: s.id == next?.id ? colour : null,
+                            label: Text(
+                              '${ColomboTime.prettyTime(s.departureTime)}${s.id == next?.id ? ' · next' : ''}',
+                              style: TextStyle(color: s.id == next?.id ? Colors.white : null),
+                            ),
                           ),
-                          backgroundColor: s.id == next?.id ? colour : null,
-                          label: Text(
-                            '${ColomboTime.prettyTime(s.departureTime)}${s.id == next?.id ? ' · next' : ''}',
-                            style: TextStyle(color: s.id == next?.id ? Colors.white : null),
-                          ),
-                        ),
-                    ]),
+                      ],
+                    ),
             ),
             if (route.schedules.any((s) => s.days.length < 7))
               Padding(
@@ -138,11 +150,13 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Column(children: [
-          Icon(icon, color: Theme.of(context).colorScheme.primary),
-          const SizedBox(height: 4),
-          Text(value, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
-          Text(label, style: Theme.of(context).textTheme.bodySmall),
-        ]),
-      );
+    child: Column(
+      children: [
+        Icon(icon, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(height: 4),
+        Text(value, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text(label, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    ),
+  );
 }

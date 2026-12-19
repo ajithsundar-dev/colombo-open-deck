@@ -32,18 +32,18 @@ class ReviewsViewModel extends BaseViewModel {
 
   /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load({bool silent = false}) => guard(() async {
-        if (stopId != null) {
-          final result = await _repo.getForStop(stopId!);
-          final (reviews, average) = result.data;
-          _reviews = reviews;
-          _average = average;
-          setCacheInfo(result.fromCache, result.cachedAt);
-        } else {
-          final result = await _repo.getMine();
-          _reviews = result.data;
-          setCacheInfo(result.fromCache, result.cachedAt);
-        }
-      }, silent: silent);
+    if (stopId != null) {
+      final result = await _repo.getForStop(stopId!);
+      final (reviews, average) = result.data;
+      _reviews = reviews;
+      _average = average;
+      setCacheInfo(result.fromCache, result.cachedAt);
+    } else {
+      final result = await _repo.getMine();
+      _reviews = result.data;
+      setCacheInfo(result.fromCache, result.cachedAt);
+    }
+  }, silent: silent);
 
   /// Returns null on success (with [queued] telling if it waits for sync), or an error message.
   Future<({bool ok, bool queued, String? error, Map<String, String> fieldErrors})> save(

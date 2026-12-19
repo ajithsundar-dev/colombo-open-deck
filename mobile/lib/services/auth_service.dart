@@ -21,12 +21,12 @@ class AuthService {
       _guard(() => _auth.signInWithEmailAndPassword(email: email.trim(), password: password));
 
   Future<void> register(String name, String email, String password) => _guard(() async {
-        final cred = await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
-        await cred.user?.updateDisplayName(name.trim());
-        await cred.user?.reload();
-        // Force a fresh token so the backend sees the display name.
-        await cred.user?.getIdToken(true);
-      });
+    final cred = await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
+    await cred.user?.updateDisplayName(name.trim());
+    await cred.user?.reload();
+    // Force a fresh token so the backend sees the display name.
+    await cred.user?.getIdToken(true);
+  });
 
   Future<void> sendPasswordReset(String email) => _guard(() => _auth.sendPasswordResetEmail(email: email.trim()));
 
@@ -51,13 +51,13 @@ class AuthService {
   }
 
   static String messageFor(String code) => switch (code) {
-        'invalid-email' => 'That email address does not look right.',
-        'user-disabled' => 'This account has been disabled.',
-        'user-not-found' || 'wrong-password' || 'invalid-credential' => 'Email or password is incorrect.',
-        'email-already-in-use' => 'An account already exists for that email.',
-        'weak-password' => 'Choose a stronger password (at least 6 characters).',
-        'too-many-requests' => 'Too many attempts. Please wait a moment and try again.',
-        'network-request-failed' => 'No internet connection. Please try again when you are online.',
-        _ => 'Sign in failed ($code).',
-      };
+    'invalid-email' => 'That email address does not look right.',
+    'user-disabled' => 'This account has been disabled.',
+    'user-not-found' || 'wrong-password' || 'invalid-credential' => 'Email or password is incorrect.',
+    'email-already-in-use' => 'An account already exists for that email.',
+    'weak-password' => 'Choose a stronger password (at least 6 characters).',
+    'too-many-requests' => 'Too many attempts. Please wait a moment and try again.',
+    'network-request-failed' => 'No internet connection. Please try again when you are online.',
+    _ => 'Sign in failed ($code).',
+  };
 }

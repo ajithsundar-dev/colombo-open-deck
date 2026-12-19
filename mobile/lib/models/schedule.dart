@@ -28,22 +28,22 @@ class Schedule {
   int seatsFor(String deck) => deck == 'upper' ? upperSeats : lowerSeats;
 
   factory Schedule.fromJson(Map<String, dynamic> json) => Schedule(
-        id: json['id'] as String,
-        routeId: json['routeId'] as String? ?? '',
-        departureTime: json['departureTime'] as String? ?? '00:00',
-        days: List<String>.from(json['days'] as List? ?? const []),
-        busNumber: json['busNumber'] as String? ?? '',
-        upperSeats: (json['upperSeats'] as num?)?.toInt() ?? 0,
-        lowerSeats: (json['lowerSeats'] as num?)?.toInt() ?? 0,
-      );
+    id: json['id'] as String,
+    routeId: json['routeId'] as String? ?? '',
+    departureTime: json['departureTime'] as String? ?? '00:00',
+    days: List<String>.from(json['days'] as List? ?? const []),
+    busNumber: json['busNumber'] as String? ?? '',
+    upperSeats: (json['upperSeats'] as num?)?.toInt() ?? 0,
+    lowerSeats: (json['lowerSeats'] as num?)?.toInt() ?? 0,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'routeId': routeId,
-        'departureTime': departureTime,
-        'days': days,
-        'busNumber': busNumber,
-        'upperSeats': upperSeats,
-        'lowerSeats': lowerSeats,
-      };
+    'id': id,
+    'routeId': routeId,
+    'departureTime': departureTime,
+    'days': days,
+    'busNumber': busNumber,
+    'upperSeats': upperSeats,
+    'lowerSeats': lowerSeats,
+  };
 }

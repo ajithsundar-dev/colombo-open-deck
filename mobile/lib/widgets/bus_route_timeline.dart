@@ -109,7 +109,11 @@ class _TimelinePainter extends CustomPainter {
     final terminal = isFirst || isLast;
     final radius = terminal ? 9.0 : 6.0;
     canvas.drawCircle(Offset(cx, cy), radius, Paint()..color = colour);
-    canvas.drawCircle(Offset(cx, cy), radius - 3, Paint()..color = terminal ? background : colour.withValues(alpha: 0.4));
+    canvas.drawCircle(
+      Offset(cx, cy),
+      radius - 3,
+      Paint()..color = terminal ? background : colour.withValues(alpha: 0.4),
+    );
   }
 
   @override

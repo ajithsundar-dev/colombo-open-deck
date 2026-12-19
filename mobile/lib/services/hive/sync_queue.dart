@@ -31,8 +31,7 @@ class SyncQueue {
 
   bool hasPendingFor(String entityId) => all.any((op) => op.entityId == entityId);
 
-  bool hasPendingDelete(String entityId) =>
-      all.any((op) => op.entityId == entityId && op.action == SyncAction.delete);
+  bool hasPendingDelete(String entityId) => all.any((op) => op.entityId == entityId && op.action == SyncAction.delete);
 
   Future<void> _put(SyncOperation op) => _hive.putQueued(op.id, op.toJson());
 
@@ -40,14 +39,16 @@ class SyncQueue {
 
   Future<void> save(SyncOperation op) => _put(op);
 
-  Future<void> enqueueCreate(SyncEntity entity, String localId, Map<String, dynamic> payload) => _put(SyncOperation(
-        id: _uuid.v4(),
-        entity: entity,
-        action: SyncAction.create,
-        entityId: localId,
-        payload: {...payload, 'clientRef': localId},
-        createdAt: DateTime.now(),
-      ));
+  Future<void> enqueueCreate(SyncEntity entity, String localId, Map<String, dynamic> payload) => _put(
+    SyncOperation(
+      id: _uuid.v4(),
+      entity: entity,
+      action: SyncAction.create,
+      entityId: localId,
+      payload: {...payload, 'clientRef': localId},
+      createdAt: DateTime.now(),
+    ),
+  );
 
   Future<void> enqueueUpdate(SyncEntity entity, String entityId, Map<String, dynamic> payload) async {
     final existing = all.where((op) => op.entityId == entityId && op.action != SyncAction.delete).toList();
@@ -56,14 +57,16 @@ class SyncQueue {
       await _put(op.copyWith(payload: {...op.payload, ...payload}));
       return;
     }
-    await _put(SyncOperation(
-      id: _uuid.v4(),
-      entity: entity,
-      action: SyncAction.update,
-      entityId: entityId,
-      payload: payload,
-      createdAt: DateTime.now(),
-    ));
+    await _put(
+      SyncOperation(
+        id: _uuid.v4(),
+        entity: entity,
+        action: SyncAction.update,
+        entityId: entityId,
+        payload: payload,
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
   /// Returns true if a delete still has to be sent to the server.
@@ -74,14 +77,16 @@ class SyncQueue {
       await remove(op.id);
     }
     if (createdOffline) return false;
-    await _put(SyncOperation(
-      id: _uuid.v4(),
-      entity: entity,
-      action: SyncAction.delete,
-      entityId: entityId,
-      payload: const {},
-      createdAt: DateTime.now(),
-    ));
+    await _put(
+      SyncOperation(
+        id: _uuid.v4(),
+        entity: entity,
+        action: SyncAction.delete,
+        entityId: entityId,
+        payload: const {},
+        createdAt: DateTime.now(),
+      ),
+    );
     return true;
   }
 }

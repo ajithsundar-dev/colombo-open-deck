@@ -24,43 +24,54 @@ class TicketsScreen extends StatelessWidget {
         appBar: AppBar(
           title: const Text('My tickets'),
           actions: const [SyncStatusBadge(), SizedBox(width: 12)],
-          bottom: TabBar(tabs: [
-            Tab(text: 'Upcoming (${vm.upcoming.length})'),
-            Tab(text: 'Past (${vm.past.length})'),
-          ]),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: 'Upcoming (${vm.upcoming.length})'),
+              Tab(text: 'Past (${vm.past.length})'),
+            ],
+          ),
         ),
-        body: Column(children: [
-          CachedDataBanner(visible: vm.fromCache, cachedAt: vm.cachedAt),
-          Expanded(child: Builder(builder: (context) {
-            if (vm.isLoading && vm.upcoming.isEmpty && vm.past.isEmpty) return const LoadingView();
-            if (vm.hasError && vm.upcoming.isEmpty && vm.past.isEmpty) {
-              return ErrorView(message: vm.error!, onRetry: vm.load);
-            }
-            return TabBarView(children: [
-              _TicketList(
-                bookings: vm.upcoming,
-                onRefresh: () => vm.load(silent: true),
-                empty: EmptyView(
-                  icon: Icons.confirmation_number_outlined,
-                  title: 'No upcoming trips',
-                  subtitle: 'Your tickets will appear here and work without internet.',
-                  action: FilledButton.icon(
-                    style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                    onPressed: () =>
-                        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BookingFormScreen())),
-                    icon: const Icon(Icons.event_seat),
-                    label: const Text('Book a seat'),
-                  ),
-                ),
+        body: Column(
+          children: [
+            CachedDataBanner(visible: vm.fromCache, cachedAt: vm.cachedAt),
+            Expanded(
+              child: Builder(
+                builder: (context) {
+                  if (vm.isLoading && vm.upcoming.isEmpty && vm.past.isEmpty) return const LoadingView();
+                  if (vm.hasError && vm.upcoming.isEmpty && vm.past.isEmpty) {
+                    return ErrorView(message: vm.error!, onRetry: vm.load);
+                  }
+                  return TabBarView(
+                    children: [
+                      _TicketList(
+                        bookings: vm.upcoming,
+                        onRefresh: () => vm.load(silent: true),
+                        empty: EmptyView(
+                          icon: Icons.confirmation_number_outlined,
+                          title: 'No upcoming trips',
+                          subtitle: 'Your tickets will appear here and work without internet.',
+                          action: FilledButton.icon(
+                            style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+                            onPressed: () =>
+                                Navigator.of(context)
+                                    .push(MaterialPageRoute(builder: (_) => const BookingFormScreen())),
+                            icon: const Icon(Icons.event_seat),
+                            label: const Text('Book a seat'),
+                          ),
+                        ),
+                      ),
+                      _TicketList(
+                        bookings: vm.past,
+                        onRefresh: () => vm.load(silent: true),
+                        empty: const EmptyView(icon: Icons.history, title: 'No past trips yet'),
+                      ),
+                    ],
+                  );
+                },
               ),
-              _TicketList(
-                bookings: vm.past,
-                onRefresh: () => vm.load(silent: true),
-                empty: const EmptyView(icon: Icons.history, title: 'No past trips yet'),
-              ),
-            ]);
-          })),
-        ]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -74,7 +85,12 @@ class _TicketList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (bookings.isEmpty) return RefreshIndicator(onRefresh: onRefresh, child: ListView(children: [empty]));
+    if (bookings.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: onRefresh,
+        child: ListView(children: [empty]),
+      );
+    }
     return RefreshIndicator(
       onRefresh: onRefresh,
       child: ListView.separated(
@@ -84,8 +100,9 @@ class _TicketList extends StatelessWidget {
         itemBuilder: (context, i) => TicketQRCard(
           booking: bookings[i],
           compact: true,
-          onTap: () => Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => TicketDetailScreen(bookingId: bookings[i].id))),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => TicketDetailScreen(bookingId: bookings[i].id))),
         ),
       ),
     );

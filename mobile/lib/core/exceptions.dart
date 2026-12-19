@@ -17,12 +17,7 @@ class NetworkException extends AppException {
 
 /// The server answered with an error status.
 class ApiException extends AppException {
-  const ApiException(
-    super.message, {
-    required this.statusCode,
-    this.code,
-    this.fieldErrors = const {},
-  });
+  const ApiException(super.message, {required this.statusCode, this.code, this.fieldErrors = const {}});
 
   final int statusCode;
   final String? code;
@@ -37,8 +32,7 @@ class ApiException extends AppException {
 
   /// 4xx errors will fail again if retried, so queued operations are dropped.
   /// 401 is excluded: at app start the Firebase session may not be restored yet, so we retry later.
-  bool get isPermanent =>
-      statusCode >= 400 && statusCode < 500 && !const {401, 408, 429}.contains(statusCode);
+  bool get isPermanent => statusCode >= 400 && statusCode < 500 && !const {401, 408, 429}.contains(statusCode);
 }
 
 class AuthException extends AppException {

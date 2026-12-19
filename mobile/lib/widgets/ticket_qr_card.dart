@@ -49,23 +49,21 @@ class TicketQRCard extends StatelessWidget {
         ? Container(
             width: qrSize,
             height: qrSize,
-            decoration: BoxDecoration(
-              color: scheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(8),
-            ),
+            decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(b.syncState == BookingSyncState.failed ? Icons.error_outline : Icons.cloud_upload_outlined,
-                    color: scheme.outline, size: compact ? 28 : 48),
+                Icon(
+                  b.syncState == BookingSyncState.failed ? Icons.error_outline : Icons.cloud_upload_outlined,
+                  color: scheme.outline,
+                  size: compact ? 28 : 48,
+                ),
                 if (!compact) ...[
                   const SizedBox(height: 8),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
-                      b.syncState == BookingSyncState.failed
-                          ? 'Not confirmed'
-                          : 'QR appears once this booking syncs',
+                      b.syncState == BookingSyncState.failed ? 'Not confirmed' : 'QR appears once this booking syncs',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodySmall,
                     ),
@@ -89,14 +87,20 @@ class TicketQRCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(ColomboTime.prettyDate(b.travelDate), style: theme.textTheme.titleMedium),
-        Text('Departs ${ColomboTime.prettyTime(b.departureTime)}${b.busNumber.isEmpty ? '' : ' · Bus ${b.busNumber}'}',
-            style: theme.textTheme.bodyMedium),
+        Text(
+          'Departs ${ColomboTime.prettyTime(b.departureTime)}${b.busNumber.isEmpty ? '' : ' · Bus ${b.busNumber}'}',
+          style: theme.textTheme.bodyMedium,
+        ),
         const SizedBox(height: 6),
         Wrap(
           spacing: 6,
           runSpacing: 4,
           children: [
-            _pill(context, b.deck == 'upper' ? Icons.wb_sunny_outlined : Icons.event_seat, '${b.deck == 'upper' ? 'Upper' : 'Lower'} deck'),
+            _pill(
+              context,
+              b.deck == 'upper' ? Icons.wb_sunny_outlined : Icons.event_seat,
+              '${b.deck == 'upper' ? 'Upper' : 'Lower'} deck',
+            ),
             _pill(context, Icons.people_alt_outlined, '${b.passengers}'),
             _pill(context, Icons.chair_alt_outlined, b.seats.join(', ')),
           ],
@@ -115,13 +119,21 @@ class TicketQRCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(16),
               child: compact
-                  ? Row(children: [qr, const SizedBox(width: 16), Expanded(child: details)])
+                  ? Row(
+                      children: [
+                        qr,
+                        const SizedBox(width: 16),
+                        Expanded(child: details),
+                      ],
+                    )
                   : Column(
                       children: [
                         Center(child: qr),
                         const SizedBox(height: 12),
-                        SelectableText(b.ticketCode ?? 'Pending',
-                            style: theme.textTheme.titleLarge?.copyWith(letterSpacing: 2, fontWeight: FontWeight.bold)),
+                        SelectableText(
+                          b.ticketCode ?? 'Pending',
+                          style: theme.textTheme.titleLarge?.copyWith(letterSpacing: 2, fontWeight: FontWeight.bold),
+                        ),
                         const Divider(height: 28),
                         details,
                         const SizedBox(height: 8),
@@ -129,8 +141,10 @@ class TicketQRCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(b.contactName, style: theme.textTheme.bodyMedium),
-                            Text(lkr.format(b.totalFare),
-                                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                            Text(
+                              lkr.format(b.totalFare),
+                              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                            ),
                           ],
                         ),
                         if (b.syncError != null) ...[
@@ -147,17 +161,20 @@ class TicketQRCard extends StatelessWidget {
   }
 
   Widget _pill(BuildContext context, IconData icon, String text) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.secondaryContainer,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 14),
-          const SizedBox(width: 4),
-          Text(text, style: Theme.of(context).textTheme.labelSmall),
-        ]),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.secondaryContainer,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14),
+        const SizedBox(width: 4),
+        Text(text, style: Theme.of(context).textTheme.labelSmall),
+      ],
+    ),
+  );
 }
 
 class _StatusChip extends StatelessWidget {
@@ -174,7 +191,10 @@ class _StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(color: colour, borderRadius: BorderRadius.circular(10)),
-      child: Text(label, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
+      child: Text(
+        label,
+        style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }

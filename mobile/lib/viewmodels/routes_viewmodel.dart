@@ -39,10 +39,10 @@ class RoutesViewModel extends BaseViewModel {
 
   /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load({bool silent = false}) => guard(() async {
-        final routes = await _routes.getRoutes();
-        final stops = await _stops.getStops();
-        _all = routes.data;
-        _stopsById = {for (final s in stops.data) s.id: s};
-        setCacheInfo(routes.fromCache, routes.cachedAt);
-      }, silent: silent);
+    final routes = await _routes.getRoutes();
+    final stops = await _stops.getStops();
+    _all = routes.data;
+    _stopsById = {for (final s in stops.data) s.id: s};
+    setCacheInfo(routes.fromCache, routes.cachedAt);
+  }, silent: silent);
 }

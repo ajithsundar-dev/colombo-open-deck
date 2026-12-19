@@ -17,10 +17,10 @@ class SeatAvailability {
   final Set<String> takenSeats;
 
   factory SeatAvailability.fromJson(Map<String, dynamic> json) => SeatAvailability(
-        scheduleId: json['scheduleId'] as String,
-        date: json['date'] as String,
-        upperSeats: (json['upperSeats'] as num).toInt(),
-        lowerSeats: (json['lowerSeats'] as num).toInt(),
-        takenSeats: Set<String>.from(json['takenSeats'] as List? ?? const []),
-      );
+    scheduleId: json['scheduleId'] as String,
+    date: json['date'] as String,
+    upperSeats: (json['upperSeats'] as num).toInt(),
+    lowerSeats: (json['lowerSeats'] as num).toInt(),
+    takenSeats: Set<String>.from(json['takenSeats'] as List? ?? const []),
+  );
 }

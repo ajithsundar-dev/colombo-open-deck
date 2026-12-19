@@ -24,10 +24,10 @@ class SyncService extends ChangeNotifier {
     required ConnectivityService connectivity,
     required Map<SyncEntity, SyncHandler> handlers,
     Duration retryInterval = const Duration(seconds: 30),
-  })  : _queue = queue,
-        _connectivity = connectivity,
-        _handlers = handlers,
-        _retryInterval = retryInterval;
+  }) : _queue = queue,
+       _connectivity = connectivity,
+       _handlers = handlers,
+       _retryInterval = retryInterval;
 
   final SyncQueue _queue;
   final ConnectivityService _connectivity;
@@ -68,10 +68,12 @@ class SyncService extends ChangeNotifier {
   }
 
   void start() {
-    _subs.add(_connectivity.onStatusChange.listen((online) {
-      notifyListeners();
-      if (online) sync();
-    }));
+    _subs.add(
+      _connectivity.onStatusChange.listen((online) {
+        notifyListeners();
+        if (online) sync();
+      }),
+    );
     _subs.add(_queue.changes.listen((_) => notifyListeners()));
     _retryTimer = Timer.periodic(_retryInterval, (_) {
       if (pendingCount > 0 && isOnline) sync();

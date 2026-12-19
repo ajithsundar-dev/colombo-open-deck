@@ -21,8 +21,8 @@ class RatingStars extends StatelessWidget {
         final icon = rating >= value
             ? Icons.star_rounded
             : rating >= value - 0.5
-                ? Icons.star_half_rounded
-                : Icons.star_outline_rounded;
+            ? Icons.star_half_rounded
+            : Icons.star_outline_rounded;
         final star = Icon(icon, color: colour, size: size);
         if (onChanged == null) return star;
         return IconButton(

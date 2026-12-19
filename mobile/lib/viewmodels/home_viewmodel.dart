@@ -43,15 +43,15 @@ class HomeViewModel extends BaseViewModel {
 
   /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load() => guard(() async {
-        final routes = await _routes.getRoutes();
-        final schedules = await _routes.getAllSchedules();
-        final stops = await _stops.getStops();
-        _routeList = routes.data;
-        _schedules = schedules.data;
-        _featured = stops.data.take(6).toList();
-        setCacheInfo(routes.fromCache || stops.fromCache, routes.cachedAt);
-        await _reloadBookings(notify: false);
-      });
+    final routes = await _routes.getRoutes();
+    final schedules = await _routes.getAllSchedules();
+    final stops = await _stops.getStops();
+    _routeList = routes.data;
+    _schedules = schedules.data;
+    _featured = stops.data.take(6).toList();
+    setCacheInfo(routes.fromCache || stops.fromCache, routes.cachedAt);
+    await _reloadBookings(notify: false);
+  });
 
   void _showCachedBookings() {
     _upcoming = _bookings.cached.where((b) => b.isUpcoming).take(3).toList();

@@ -31,9 +31,7 @@ class ApiService {
   Future<List<Stop>> getStops() async => _list(await client.get('/stops')).map(Stop.fromJson).toList();
 
   Future<List<Schedule>> getSchedules({String? routeId}) async =>
-      _list(await client.get('/schedules', query: {'routeId': ?routeId}))
-          .map(Schedule.fromJson)
-          .toList();
+      _list(await client.get('/schedules', query: {'routeId': ?routeId})).map(Schedule.fromJson).toList();
 
   Future<SeatAvailability> getAvailability(String scheduleId, String date) async =>
       SeatAvailability.fromJson(_item(await client.get('/schedules/$scheduleId/availability', query: {'date': date})));
@@ -51,10 +49,7 @@ class ApiService {
 
   // Reviews and notes
   Future<(List<Review>, double?)> getReviews({String? stopId, bool mine = false}) async {
-    final body = await client.get('/reviews', query: {
-      'stopId': ?stopId,
-      if (mine) 'mine': 'true',
-    });
+    final body = await client.get('/reviews', query: {'stopId': ?stopId, if (mine) 'mine': 'true'});
     final reviews = _list(body).map(Review.fromJson).toList();
     return (reviews, (body['averageRating'] as num?)?.toDouble());
   }

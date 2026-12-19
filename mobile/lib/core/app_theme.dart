@@ -21,11 +21,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      appBarTheme: AppBarTheme(
-        centerTitle: false,
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
-      ),
+      appBarTheme: AppBarTheme(centerTitle: false, backgroundColor: scheme.surface, foregroundColor: scheme.onSurface),
       cardTheme: CardThemeData(
         elevation: 0,
         color: scheme.surfaceContainerLow,
@@ -54,13 +50,13 @@ class AppTheme {
   }
 
   static IconData categoryIcon(String category) => switch (category) {
-        'temple' => Icons.temple_buddhist,
-        'park' => Icons.park,
-        'museum' => Icons.museum,
-        'market' => Icons.storefront,
-        'beach' => Icons.beach_access,
-        'shopping' => Icons.shopping_bag,
-        'heritage' => Icons.account_balance,
-        _ => Icons.place,
-      };
+    'temple' => Icons.temple_buddhist,
+    'park' => Icons.park,
+    'museum' => Icons.museum,
+    'market' => Icons.storefront,
+    'beach' => Icons.beach_access,
+    'shopping' => Icons.shopping_bag,
+    'heritage' => Icons.account_balance,
+    _ => Icons.place,
+  };
 }

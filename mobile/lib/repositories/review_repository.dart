@@ -42,14 +42,12 @@ class ReviewRepository implements SyncHandler {
     return raw.map((e) => Review.fromJson(Map<String, dynamic>.from(e as Map))).toList();
   }
 
-  Future<void> _save(String key, List<Review> reviews) =>
-      _hive.putCache(key, reviews.map((r) => r.toJson()).toList());
+  Future<void> _save(String key, List<Review> reviews) => _hive.putCache(key, reviews.map((r) => r.toJson()).toList());
 
   /// Adds or replaces a review in both the stop's list and "my notes".
   Future<void> _upsert(Review review, {String? replaceId}) async {
     for (final key in [_key(review.stopId), _mineKey]) {
-      final list = _cachedFor(key).where((r) => r.id != review.id && r.id != replaceId).toList()
-        ..insert(0, review);
+      final list = _cachedFor(key).where((r) => r.id != review.id && r.id != replaceId).toList()..insert(0, review);
       await _save(key, list);
     }
     _notify();
@@ -63,11 +61,11 @@ class ReviewRepository implements SyncHandler {
   }
 
   List<Review> _mergeWithPending(List<Review> server, List<Review> local) => [
-        ...local.where((l) => l.isLocal),
-        for (final r in server)
-          if (!_queue.hasPendingDelete(r.id))
-            _queue.hasPendingFor(r.id) ? local.firstWhere((l) => l.id == r.id, orElse: () => r) : r,
-      ];
+    ...local.where((l) => l.isLocal),
+    for (final r in server)
+      if (!_queue.hasPendingDelete(r.id))
+        _queue.hasPendingFor(r.id) ? local.firstWhere((l) => l.id == r.id, orElse: () => r) : r,
+  ];
 
   double? _average(List<Review> reviews) {
     final ratings = reviews.where((r) => !r.isPrivate).map((r) => r.rating).toList();

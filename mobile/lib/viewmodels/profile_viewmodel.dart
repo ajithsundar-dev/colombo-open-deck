@@ -19,7 +19,11 @@ class ProfileViewModel extends ChangeNotifier {
   static String? validateUrl(String? v) {
     final value = (v ?? '').trim();
     final uri = Uri.tryParse(value);
-    if (value.isEmpty || uri == null || !uri.hasScheme || !(uri.scheme == 'http' || uri.scheme == 'https') || uri.host.isEmpty) {
+    if (value.isEmpty ||
+        uri == null ||
+        !uri.hasScheme ||
+        !(uri.scheme == 'http' || uri.scheme == 'https') ||
+        uri.host.isEmpty) {
       return 'Enter a full URL, e.g. https://colombo-open-deck.vercel.app/api/v1';
     }
     return null;

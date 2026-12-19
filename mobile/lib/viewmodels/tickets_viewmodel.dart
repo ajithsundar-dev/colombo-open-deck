@@ -31,10 +31,10 @@ class TicketsViewModel extends BaseViewModel {
 
   /// Loads the screen data: from the API when online, from the Hive cache when offline.
   Future<void> load({bool silent = false}) => guard(() async {
-        final result = await _repo.getBookings();
-        _bookings = result.data;
-        setCacheInfo(result.fromCache, result.cachedAt);
-      }, silent: silent);
+    final result = await _repo.getBookings();
+    _bookings = result.data;
+    setCacheInfo(result.fromCache, result.cachedAt);
+  }, silent: silent);
 
   /// Cancels (deletes) a booking. Returns an error message or null.
   Future<String?> cancel(Booking booking) async {

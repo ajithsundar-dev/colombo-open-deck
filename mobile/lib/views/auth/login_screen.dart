@@ -91,7 +91,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   Align(
                     alignment: Alignment.centerRight,
-                    child: TextButton(onPressed: vm.busy ? null : _forgotPassword, child: const Text('Forgot password?')),
+                    child: TextButton(
+                      onPressed: vm.busy ? null : _forgotPassword,
+                      child: const Text('Forgot password?'),
+                    ),
                   ),
                   const SizedBox(height: 8),
                   FilledButton(
@@ -101,13 +104,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         : const Text('Sign in'),
                   ),
                   const SizedBox(height: 16),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text('New to Colombo Open Deck?', style: theme.textTheme.bodyMedium),
-                    TextButton(
-                      onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegisterScreen())),
-                      child: const Text('Create account'),
-                    ),
-                  ]),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('New to Colombo Open Deck?', style: theme.textTheme.bodyMedium),
+                      TextButton(
+                        onPressed: () =>
+                            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegisterScreen())),
+                        child: const Text('Create account'),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -124,17 +131,22 @@ class _BrandHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(children: [
-      Container(
-        width: 96,
-        height: 96,
-        decoration: BoxDecoration(color: AppTheme.busRed, borderRadius: BorderRadius.circular(28)),
-        child: const Icon(Icons.directions_bus_filled_rounded, color: Colors.white, size: 56),
-      ),
-      const SizedBox(height: 16),
-      Text('Colombo Open Deck', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
-      const SizedBox(height: 4),
-      Text('See the city from the top deck', style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.outline)),
-    ]);
+    return Column(
+      children: [
+        Container(
+          width: 96,
+          height: 96,
+          decoration: BoxDecoration(color: AppTheme.busRed, borderRadius: BorderRadius.circular(28)),
+          child: const Icon(Icons.directions_bus_filled_rounded, color: Colors.white, size: 56),
+        ),
+        const SizedBox(height: 16),
+        Text('Colombo Open Deck', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 4),
+        Text(
+          'See the city from the top deck',
+          style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.outline),
+        ),
+      ],
+    );
   }
 }

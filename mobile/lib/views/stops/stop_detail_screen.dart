@@ -47,12 +47,14 @@ class _StopDetailViewState extends State<_StopDetailView> {
   }
 
   Future<void> _openForm({Review? existing}) async {
-    await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => ChangeNotifierProvider.value(
-        value: context.read<ReviewsViewModel>(),
-        child: ReviewFormScreen(stopId: widget.stop.id, stopName: widget.stop.name, existing: existing),
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider.value(
+          value: context.read<ReviewsViewModel>(),
+          child: ReviewFormScreen(stopId: widget.stop.id, stopName: widget.stop.name, existing: existing),
+        ),
       ),
-    ));
+    );
   }
 
   Future<void> _delete(Review review) async {
@@ -87,108 +89,124 @@ class _StopDetailViewState extends State<_StopDetailView> {
         icon: const Icon(Icons.rate_review_outlined),
         label: const Text('Add note'),
       ),
-      body: CustomScrollView(slivers: [
-        SliverAppBar(
-          expandedHeight: 240,
-          pinned: true,
-          actions: [
-            IconButton(
-              tooltip: _saved ? 'Remove from saved' : 'Save for offline',
-              onPressed: _toggleSaved,
-              icon: Icon(_saved ? Icons.bookmark : Icons.bookmark_border),
-            ),
-          ],
-          flexibleSpace: FlexibleSpaceBar(
-            title: Text(stop.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-            background: StopImage(stop: stop, height: 300, borderRadius: 0),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Chip(
-                  avatar: Icon(AppTheme.categoryIcon(stop.category), size: 16),
-                  label: Text(stop.category[0].toUpperCase() + stop.category.substring(1)),
-                ),
-                const Spacer(),
-                if (vm.averageRating != null) ...[
-                  RatingStars(rating: vm.averageRating!, size: 18),
-                  const SizedBox(width: 4),
-                  Text(vm.averageRating!.toStringAsFixed(1), style: theme.textTheme.titleSmall),
-                ],
-              ]),
-              const SizedBox(height: 12),
-              Text(stop.story, style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
-              const SizedBox(height: 16),
-              Card(
-                child: Column(children: [
-                  if (stop.openingHours != null)
-                    ListTile(
-                      leading: const Icon(Icons.access_time),
-                      title: const Text('Opening hours'),
-                      subtitle: Text(stop.openingHours!),
-                    ),
-                  if (stop.entryFee != null)
-                    ListTile(
-                      leading: const Icon(Icons.payments_outlined),
-                      title: const Text('Entry fee'),
-                      subtitle: Text(stop.entryFee!),
-                    ),
-                  ListTile(
-                    leading: const Icon(Icons.location_on_outlined),
-                    title: const Text('Location'),
-                    subtitle: Text('${stop.lat.toStringAsFixed(4)}, ${stop.lng.toStringAsFixed(4)}'),
-                  ),
-                ]),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 240,
+            pinned: true,
+            actions: [
+              IconButton(
+                tooltip: _saved ? 'Remove from saved' : 'Save for offline',
+                onPressed: _toggleSaved,
+                icon: Icon(_saved ? Icons.bookmark : Icons.bookmark_border),
               ),
-              if (stop.tips.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Text('Tips', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                const SizedBox(height: 4),
-                for (final tip in stop.tips)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Icon(Icons.lightbulb_outline, size: 18, color: theme.colorScheme.primary),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(tip)),
-                    ]),
-                  ),
-              ],
-              const SizedBox(height: 24),
-              Text('Notes & reviews', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-              if (vm.fromCache) Text('Offline: showing saved notes', style: theme.textTheme.bodySmall),
-            ]),
-          ),
-        ),
-        if (vm.isLoading && vm.reviews.isEmpty)
-          const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(24), child: LoadingView()))
-        else if (vm.hasError && vm.reviews.isEmpty)
-          SliverToBoxAdapter(child: ErrorView(message: vm.error!, onRetry: vm.load))
-        else if (vm.reviews.isEmpty)
-          const SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('No notes yet. Be the first to share a tip about this stop!'),
+            ],
+            flexibleSpace: FlexibleSpaceBar(
+              title: Text(stop.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+              background: StopImage(stop: stop, height: 300, borderRadius: 0),
             ),
-          )
-        else
-          SliverList.builder(
-            itemCount: vm.reviews.length,
-            itemBuilder: (context, i) {
-              final r = vm.reviews[i];
-              final mine = r.userId == uid;
-              return ReviewTile(
-                review: r,
-                onEdit: mine ? () => _openForm(existing: r) : null,
-                onDelete: mine ? () => _delete(r) : null,
-              );
-            },
           ),
-        const SliverToBoxAdapter(child: SizedBox(height: 96)),
-      ]),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Chip(
+                        avatar: Icon(AppTheme.categoryIcon(stop.category), size: 16),
+                        label: Text(stop.category[0].toUpperCase() + stop.category.substring(1)),
+                      ),
+                      const Spacer(),
+                      if (vm.averageRating != null) ...[
+                        RatingStars(rating: vm.averageRating!, size: 18),
+                        const SizedBox(width: 4),
+                        Text(vm.averageRating!.toStringAsFixed(1), style: theme.textTheme.titleSmall),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(stop.story, style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
+                  const SizedBox(height: 16),
+                  Card(
+                    child: Column(
+                      children: [
+                        if (stop.openingHours != null)
+                          ListTile(
+                            leading: const Icon(Icons.access_time),
+                            title: const Text('Opening hours'),
+                            subtitle: Text(stop.openingHours!),
+                          ),
+                        if (stop.entryFee != null)
+                          ListTile(
+                            leading: const Icon(Icons.payments_outlined),
+                            title: const Text('Entry fee'),
+                            subtitle: Text(stop.entryFee!),
+                          ),
+                        ListTile(
+                          leading: const Icon(Icons.location_on_outlined),
+                          title: const Text('Location'),
+                          subtitle: Text('${stop.lat.toStringAsFixed(4)}, ${stop.lng.toStringAsFixed(4)}'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (stop.tips.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text('Tips', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 4),
+                    for (final tip in stop.tips)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.lightbulb_outline, size: 18, color: theme.colorScheme.primary),
+                            const SizedBox(width: 8),
+                            Expanded(child: Text(tip)),
+                          ],
+                        ),
+                      ),
+                  ],
+                  const SizedBox(height: 24),
+                  Text('Notes & reviews', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  if (vm.fromCache) Text('Offline: showing saved notes', style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+          ),
+          if (vm.isLoading && vm.reviews.isEmpty)
+            const SliverToBoxAdapter(
+              child: Padding(padding: EdgeInsets.all(24), child: LoadingView()),
+            )
+          else if (vm.hasError && vm.reviews.isEmpty)
+            SliverToBoxAdapter(
+              child: ErrorView(message: vm.error!, onRetry: vm.load),
+            )
+          else if (vm.reviews.isEmpty)
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('No notes yet. Be the first to share a tip about this stop!'),
+              ),
+            )
+          else
+            SliverList.builder(
+              itemCount: vm.reviews.length,
+              itemBuilder: (context, i) {
+                final r = vm.reviews[i];
+                final mine = r.userId == uid;
+                return ReviewTile(
+                  review: r,
+                  onEdit: mine ? () => _openForm(existing: r) : null,
+                  onDelete: mine ? () => _delete(r) : null,
+                );
+              },
+            ),
+          const SliverToBoxAdapter(child: SizedBox(height: 96)),
+        ],
+      ),
     );
   }
 }

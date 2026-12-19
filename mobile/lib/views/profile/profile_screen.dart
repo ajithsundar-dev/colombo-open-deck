@@ -30,7 +30,10 @@ class ProfileScreen extends StatelessWidget {
           child: TextFormField(
             controller: controller,
             keyboardType: TextInputType.url,
-            decoration: InputDecoration(helperText: 'Live: ${AppConfig.liveApiBaseUrl}\nLocal (emulator): ${AppConfig.localEmulatorApiBaseUrl}', helperMaxLines: 3),
+            decoration: InputDecoration(
+              helperText: 'Live: ${AppConfig.liveApiBaseUrl}\nLocal (emulator): ${AppConfig.localEmulatorApiBaseUrl}',
+              helperMaxLines: 3,
+            ),
             validator: ProfileViewModel.validateUrl,
           ),
         ),
@@ -62,77 +65,83 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      body: ListView(children: [
-        const SizedBox(height: 16),
-        Center(
-          child: CircleAvatar(
-            radius: 40,
-            child: Text(
-              (user?.displayName.isNotEmpty ?? false) ? user!.displayName[0].toUpperCase() : '?',
-              style: theme.textTheme.headlineMedium,
+      body: ListView(
+        children: [
+          const SizedBox(height: 16),
+          Center(
+            child: CircleAvatar(
+              radius: 40,
+              child: Text(
+                (user?.displayName.isNotEmpty ?? false) ? user!.displayName[0].toUpperCase() : '?',
+                style: theme.textTheme.headlineMedium,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        Center(child: Text(user?.displayName ?? '', style: theme.textTheme.titleLarge)),
-        Center(child: Text(user?.email ?? '', style: theme.textTheme.bodyMedium)),
-        const SizedBox(height: 24),
-        ListTile(
-          leading: const Icon(Icons.edit_note),
-          title: const Text('My notes & reviews'),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () {
-            final stopsVm = context.read<StopsViewModel>();
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => MyNotesScreen(stops: stopsVm)));
-          },
-        ),
-        ListTile(
-          leading: const Icon(Icons.bookmark_outline),
-          title: const Text('Saved stops'),
-          subtitle: Text('${stops.savedStops.length} available offline'),
-        ),
-        const Divider(),
-        ListTile(
-          leading: const Icon(Icons.sync),
-          title: const Text('Offline sync'),
-          subtitle: Text(sync.pendingCount == 0
-              ? 'Everything is up to date'
-              : '${sync.pendingCount} change${sync.pendingCount == 1 ? '' : 's'} waiting to upload'),
-          trailing: const SyncStatusBadge(),
-        ),
-        ListTile(
-          leading: const Icon(Icons.dns_outlined),
-          title: const Text('Server address'),
-          subtitle: Text(profile.apiBaseUrl, maxLines: 1, overflow: TextOverflow.ellipsis),
-          trailing: const Icon(Icons.edit_outlined),
-          onTap: () => _editServer(context),
-        ),
-        const Divider(),
-        ListTile(
-          leading: Icon(Icons.logout, color: theme.colorScheme.error),
-          title: Text('Sign out', style: TextStyle(color: theme.colorScheme.error)),
-          onTap: () async {
-            final pending = sync.pendingCount;
-            final ok = await showDialog<bool>(
-              context: context,
-              builder: (c) => AlertDialog(
-                title: const Text('Sign out?'),
-                content: Text(pending > 0
-                    ? '$pending offline change${pending == 1 ? ' has' : 's have'} not synced yet and will be lost.'
-                    : 'Your tickets will be removed from this device until you sign in again.'),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-                  FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sign out')),
-                ],
-              ),
-            );
-            if (ok == true) await auth.signOut();
-          },
-        ),
-        const SizedBox(height: 24),
-        Center(child: Text('Colombo Open Deck v1.0.0', style: theme.textTheme.bodySmall)),
-        const SizedBox(height: 24),
-      ]),
+          const SizedBox(height: 12),
+          Center(child: Text(user?.displayName ?? '', style: theme.textTheme.titleLarge)),
+          Center(child: Text(user?.email ?? '', style: theme.textTheme.bodyMedium)),
+          const SizedBox(height: 24),
+          ListTile(
+            leading: const Icon(Icons.edit_note),
+            title: const Text('My notes & reviews'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              final stopsVm = context.read<StopsViewModel>();
+              Navigator.of(context).push(MaterialPageRoute(builder: (_) => MyNotesScreen(stops: stopsVm)));
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.bookmark_outline),
+            title: const Text('Saved stops'),
+            subtitle: Text('${stops.savedStops.length} available offline'),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.sync),
+            title: const Text('Offline sync'),
+            subtitle: Text(
+              sync.pendingCount == 0
+                  ? 'Everything is up to date'
+                  : '${sync.pendingCount} change${sync.pendingCount == 1 ? '' : 's'} waiting to upload',
+            ),
+            trailing: const SyncStatusBadge(),
+          ),
+          ListTile(
+            leading: const Icon(Icons.dns_outlined),
+            title: const Text('Server address'),
+            subtitle: Text(profile.apiBaseUrl, maxLines: 1, overflow: TextOverflow.ellipsis),
+            trailing: const Icon(Icons.edit_outlined),
+            onTap: () => _editServer(context),
+          ),
+          const Divider(),
+          ListTile(
+            leading: Icon(Icons.logout, color: theme.colorScheme.error),
+            title: Text('Sign out', style: TextStyle(color: theme.colorScheme.error)),
+            onTap: () async {
+              final pending = sync.pendingCount;
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (c) => AlertDialog(
+                  title: const Text('Sign out?'),
+                  content: Text(
+                    pending > 0
+                        ? '$pending offline change${pending == 1 ? ' has' : 's have'} not synced yet and will be lost.'
+                        : 'Your tickets will be removed from this device until you sign in again.',
+                  ),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+                    FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sign out')),
+                  ],
+                ),
+              );
+              if (ok == true) await auth.signOut();
+            },
+          ),
+          const SizedBox(height: 24),
+          Center(child: Text('Colombo Open Deck v1.0.0', style: theme.textTheme.bodySmall)),
+          const SizedBox(height: 24),
+        ],
+      ),
     );
   }
 }

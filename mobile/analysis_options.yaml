@@ -34,3 +34,7 @@ linter:
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
+
+# `dart format .` uses this line length (official Dart style, wider lines for readability).
+formatter:
+  page_width: 120
