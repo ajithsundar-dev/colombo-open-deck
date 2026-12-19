@@ -93,7 +93,7 @@ colombo-open-deck/
 │   │   ├── views/         screens
 │   │   └── widgets/       custom widgets
 │   ├── test/       unit and widget tests
-│   └── android/    Android project (Firebase config included)
+│   └── android/    Android project (Firebase config included; the app targets Android)
 └── docs/
     ├── SETUP.md              step-by-step setup and build guide
     ├── CODE_WALKTHROUGH.md   how data flows through the app

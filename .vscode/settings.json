@@ -1,0 +1,30 @@
+{
+  // Hide generated and downloaded folders so the Explorer shows only source code.
+  // They still exist on disk and are rebuilt by `flutter pub get` / `npm install` / builds.
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/build": true,
+    "**/.dart_tool": true,
+    "**/.idea": true,
+    "**/*.iml": true,
+    "**/.flutter-plugins": true,
+    "**/.flutter-plugins-dependencies": true,
+    "**/android/.gradle": true,
+    "**/android/.kotlin": true,
+    "**/android/local.properties": true,
+    "**/android/gradlew": true,
+    "**/android/gradlew.bat": true,
+    "**/android/gradle/wrapper/gradle-wrapper.jar": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/build": true,
+    "**/.dart_tool": true,
+    "**/package-lock.json": true,
+    "**/pubspec.lock": true
+  },
+  "dart.lineLength": 120,
+  "[dart]": {
+    "editor.rulers": [120]
+  }
+}
