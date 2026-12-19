@@ -56,6 +56,8 @@ flowchart LR
 
 Every source file starts with a short header naming its layer and purpose.
 Naming: Dart files `snake_case.dart`, classes `PascalCase`; JS modules `camelCase.js`, class modules `PascalCase.js`.
+Formatting: `dart format .` in `mobile/` (official Dart style) and `npm run format` in `backend/` (Prettier).
+Lint: `flutter analyze` reports no issues.
 
 - **Offline first:** every read is cached in Hive. Writes made offline go into a persistent queue,
   shown by the sync badge, and are replayed in order when connectivity returns. A `clientRef` on each
