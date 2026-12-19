@@ -1,0 +1,30 @@
+
+> colombo-open-deck-api@1.0.0 test
+> node --test tests/*.test.js
+
+◇ injected env (3) from .env
+✔ health check responds (39.939ms)
+✔ lists routes and searches by stop name (15.3727ms)
+✔ route detail includes ordered stops and departures (7.7207ms)
+✔ unknown resource returns 404 JSON (6.7538ms)
+✔ admin endpoints reject normal users and accept admins (67.7596ms)
+✔ stop validation returns field errors (13.5857ms)
+✔ booking CRUD for the owner (47.5898ms)
+✔ other users cannot see a booking (18.4031ms)
+✔ double booking a seat returns 409 and availability reflects it (25.0868ms)
+✔ booking rules: past dates, seat count, deck and running days (19.7466ms)
+✔ replaying a queued booking with the same clientRef does not duplicate it (8.5878ms)
+✔ reviews CRUD, private notes and average rating (20.3242ms)
+✔ invalid JSON body gives 400 (6.435ms)
+✔ reads raw JSON service account (2.6833ms)
+✔ reads base64 JSON and repairs escaped newlines in the key (3.0609ms)
+✔ reports missing and invalid values without throwing (1.4927ms)
+✔ Vercel entry exports a request handler that serves the API (2038.7008ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3745.6925

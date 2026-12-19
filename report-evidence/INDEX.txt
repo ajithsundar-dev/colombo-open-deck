@@ -1,0 +1,44 @@
+CW2 report evidence - captured 19 Dec 2026 on the Pixel_6 Android emulator (app lk.colomboopendeck.colombo_open_deck)
+Demo account used for most screens: Sundar (sundar.cw2@example.com)
+
+S01_signin_validation.png        Sign in pressed with empty fields: "Enter your email" / "Enter your password"
+S02_register_filled.png          Create account form filled in (Sundar)
+S03_home_after_register.png      Home after registering, with the countdown card
+S04_routes_search.png            Routes tab with "Galle" in the search box
+S05_route_detail.png             Route detail: fares, departures and stop timeline
+S06_explore_category.png         Explore with the "Heritage" category chip selected
+S07_stop_detail.png              Gangaramaya Temple stop detail
+S07b_stop_reviews.png            Gangaramaya Temple stop detail, reviews section
+S08_booking_seatmap.png          Booking form, 2 passengers, seats U5+U6 selected (Ajith's account, not confirmed)
+S08b_booking_contact_total.png   Booking contact fields and total price
+S08c_booking_ready_sundar.png    Sundar's booking just before Confirm (U3+U4, LKR 5,000)
+S09_phone_validation_error.png   Phone "123" rejected: "Use 9 to 15 digits, e.g. +94771234567"
+S10_my_tickets.png               My tickets showing the new confirmed ticket
+S10a_tickets_empty.png           My tickets empty state
+S11_ticket_qr.png                Ticket detail with QR code, booking COD-5F20A82D (U3, U4)
+S12a_edit_booking.png            Edit booking: seat changed from U4 to U8
+S12_ticket_after_edit.png        Updated ticket (U3, U8)
+S13_cancel_dialog.png            "Cancel this booking?" dialog for the booking made offline (L7)
+S13b_home_after_cancel.png       Home after cancelling: one upcoming trip left
+S14_add_note_filled.png          Note form: 4 stars, "Beautiful sunset", "Visited in the evening, great view."
+S14b_stop_with_review.png        Stop detail showing the saved note
+S15_my_notes.png                 Profile > My notes & reviews
+S15b_delete_note_dialog.png      "Delete this note?" confirmation dialog (Keep pressed)
+S16_offline_routes.png           Airplane mode: Routes from cached data with "Offline" chip
+S16b_offline_home.png            Airplane mode: Home from cached data with "Offline" chip
+S16c_offline_tickets.png         Airplane mode: My tickets from cached data
+S17a_offline_booking_form.png    Booking form offline: "Offline: showing saved data"
+S17b_offline_seatmap.png         Offline seat map: "seat availability unknown, confirmed when back online"
+S17c_offline_ticket_pending.png  Ticket detail with status "Pending"
+S17_tickets_pending_sync.png     My tickets: "Offline - 1 queued", ticket shows "Pending sync"
+S18_tickets_synced.png           Back online: "Synced", both tickets Confirmed
+S18b_synced_ticket_qr.png        Synced ticket COD-82C4E302 with QR code
+S19_profile.png                  Profile (Sundar) with Offline sync row "Everything is up to date"
+
+Logs
+npm-test.txt        Backend tests: 17 tests, 17 pass, 0 fail
+flutter-test.txt    Mobile tests: 28 tests, all passed (unit + widget)
+newman.txt          Full Postman collection against the live API as Sundar (API key redacted as ***).
+                    The 9 failed assertions are the admin-only requests: 403 for a normal user, and 404 on
+                    update/delete because nothing was created. Expected.
+newman-public.txt   Earlier run without login (public endpoints only)

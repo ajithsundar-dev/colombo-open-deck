@@ -1,0 +1,30 @@
+00:00 +0: loading C:/dev/colombo-open-deck/mobile/test/unit/api_client_test.dart
+00:00 +0: C:/dev/colombo-open-deck/mobile/test/unit/api_client_test.dart: connection errors become NetworkException
+00:00 +1: C:/dev/colombo-open-deck/mobile/test/unit/api_client_test.dart: timeouts become NetworkException with a timeout message
+00:00 +2: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: BusRoute parses API JSON including nested stops and schedules
+00:00 +3: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: BusRoute parses API JSON including nested stops and schedules
+00:00 +4: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: BusRoute parses API JSON including nested stops and schedules
+00:00 +5: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: BusRoute parses API JSON including nested stops and schedules
+00:00 +6: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: BusRoute parses API JSON including nested stops and schedules
+00:00 +7: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: Schedule runsOn checks the weekday
+00:00 +8: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: Booking QR payload contains the ticket details for offline checking
+00:00 +9: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: Booking local bookings are detected by id prefix and have a pending QR
+00:00 +10: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: Booking round-trips through JSON with sync state
+00:00 +11: C:/dev/colombo-open-deck/mobile/test/unit/models_test.dart: ColomboTime formats and combines dates
+00:13 +12: C:/dev/colombo-open-deck/mobile/test/unit/sync_test.dart: SyncQueue collapsing editing an offline-created item updates the queued create
+00:13 +13: C:/dev/colombo-open-deck/mobile/test/unit/sync_test.dart: SyncQueue collapsing deleting an offline-created item removes all its queued work
+00:13 +14: C:/dev/colombo-open-deck/mobile/test/unit/sync_test.dart: SyncQueue collapsing deleting a server item replaces pending updates with one delete
+00:13 +15: C:/dev/colombo-open-deck/mobile/test/unit/sync_test.dart: SyncService pushes queued operations in order when online
+00:14 +16: C:/dev/colombo-open-deck/mobile/test/unit/sync_test.dart: SyncService keeps the queue when offline
+00:14 +17: C:/dev/colombo-open-deck/mobile/test/unit/sync_test.dart: SyncService drops permanently rejected operations and reports them
+00:14 +18: C:/dev/colombo-open-deck/mobile/test/unit/sync_test.dart: SyncService keeps operations for retry on network or server errors
+00:18 +19: C:/dev/colombo-open-deck/mobile/test/unit/validation_test.dart: Auth form validation email
+00:18 +20: C:/dev/colombo-open-deck/mobile/test/unit/validation_test.dart: Auth form validation password needs 6+ characters
+00:18 +21: C:/dev/colombo-open-deck/mobile/test/unit/validation_test.dart: Booking form validation phone accepts Sri Lankan formats
+00:18 +22: C:/dev/colombo-open-deck/mobile/test/unit/validation_test.dart: Booking form validation name
+00:18 +23: C:/dev/colombo-open-deck/mobile/test/unit/validation_test.dart: server URL must be http(s)
+00:33 +24: C:/dev/colombo-open-deck/mobile/test/widget/widgets_test.dart: DeckSeatPicker lets you pick free seats but not taken ones
+00:35 +25: C:/dev/colombo-open-deck/mobile/test/widget/widgets_test.dart: TicketQRCard shows a QR code for a confirmed booking
+00:35 +26: C:/dev/colombo-open-deck/mobile/test/widget/widgets_test.dart: TicketQRCard shows a pending placeholder before sync
+00:35 +27: C:/dev/colombo-open-deck/mobile/test/widget/widgets_test.dart: BusRouteTimeline lists stops and reports taps
+00:35 +28: All tests passed!

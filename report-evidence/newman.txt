@@ -1,0 +1,201 @@
+(node:18116) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Colombo Open Deck API
+
+→ 0. Sign in (gets idToken)
+  POST https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=*** [200 OK, 1.93kB, 1275ms]
+  √  signed in
+
+→ Health
+  GET https://colombo-open-deck.vercel.app/health [200 OK, 1.13kB, 832ms]
+
+□ Routes
+└ List routes
+  GET https://colombo-open-deck.vercel.app/api/v1/routes [200 OK, 2.44kB, 742ms]
+  √  status is expected
+
+└ Search routes
+  GET https://colombo-open-deck.vercel.app/api/v1/routes?search=gangaramaya [200 OK, 1.52kB, 1046ms]
+  √  status is expected
+
+└ Get route with stops
+  GET https://colombo-open-deck.vercel.app/api/v1/routes/heritage-loop [200 OK, 6.03kB, 1375ms]
+  √  status is expected
+
+└ Create route (admin)
+  POST https://colombo-open-deck.vercel.app/api/v1/routes [403 Forbidden, 1.08kB, 596ms]
+  1. status is expected
+
+└ Update route (admin)
+  PUT https://colombo-open-deck.vercel.app/api/v1/routes/ [404 Not Found, 1.1kB, 396ms]
+  2. status is expected
+
+└ Delete route (admin)
+  DELETE https://colombo-open-deck.vercel.app/api/v1/routes/ [404 Not Found, 1.1kB, 561ms]
+  3. status is expected
+
+□ Stops
+└ List stops
+  GET https://colombo-open-deck.vercel.app/api/v1/stops [200 OK, 8.05kB, 744ms]
+  √  status is expected
+
+└ Filter stops by category
+  GET https://colombo-open-deck.vercel.app/api/v1/stops?category=temple [200 OK, 2.25kB, 719ms]
+  √  status is expected
+
+└ Get stop
+  GET https://colombo-open-deck.vercel.app/api/v1/stops/gangaramaya-temple [200 OK, 1.66kB, 731ms]
+  √  status is expected
+
+└ Create stop (admin)
+  POST https://colombo-open-deck.vercel.app/api/v1/stops [403 Forbidden, 1.08kB, 471ms]
+  4. status is expected
+
+└ Update stop (admin)
+  PUT https://colombo-open-deck.vercel.app/api/v1/stops/ [404 Not Found, 1.1kB, 499ms]
+  5. status is expected
+
+└ Delete stop (admin)
+  DELETE https://colombo-open-deck.vercel.app/api/v1/stops/ [404 Not Found, 1.1kB, 426ms]
+  6. status is expected
+
+□ Schedules
+└ List schedules for route
+  GET https://colombo-open-deck.vercel.app/api/v1/schedules?routeId=heritage-loop [200 OK, 2.06kB, 702ms]
+  √  status is expected
+
+└ Seat availability
+  GET https://colombo-open-deck.vercel.app/api/v1/schedules/hl-0830/availability?date=2026-12-21 [200 OK, 1.16kB, 1272ms]
+  √  status is expected
+
+└ Create schedule (admin)
+  POST https://colombo-open-deck.vercel.app/api/v1/schedules [403 Forbidden, 1.08kB, 867ms]
+  7. status is expected
+
+└ Update schedule (admin)
+  PUT https://colombo-open-deck.vercel.app/api/v1/schedules/ [404 Not Found, 1.1kB, 940ms]
+  8. status is expected
+
+└ Delete schedule (admin)
+  DELETE https://colombo-open-deck.vercel.app/api/v1/schedules/ [404 Not Found, 1.11kB, 469ms]
+  9. status is expected
+
+□ Bookings
+└ Create booking
+  POST https://colombo-open-deck.vercel.app/api/v1/bookings [201 Created, 1.57kB, 1661ms]
+  √  status is expected
+
+└ List my bookings
+  GET https://colombo-open-deck.vercel.app/api/v1/bookings [200 OK, 2.16kB, 916ms]
+  √  status is expected
+
+└ Get booking
+  GET https://colombo-open-deck.vercel.app/api/v1/bookings/gxwqZd20oI9uBjPvlydD [200 OK, 1.57kB, 697ms]
+  √  status is expected
+
+└ Update booking (change seats)
+  PUT https://colombo-open-deck.vercel.app/api/v1/bookings/gxwqZd20oI9uBjPvlydD [200 OK, 1.57kB, 2.1s]
+  √  status is expected
+
+└ Cancel (delete) booking
+  DELETE https://colombo-open-deck.vercel.app/api/v1/bookings/gxwqZd20oI9uBjPvlydD [204 No Content, 907B, 1035ms]
+  √  status is expected
+
+□ Reviews & notes
+└ Create review
+  POST https://colombo-open-deck.vercel.app/api/v1/reviews [201 Created, 1.3kB, 1021ms]
+  √  status is expected
+
+└ List reviews for stop
+  GET https://colombo-open-deck.vercel.app/api/v1/reviews?stopId=galle-face-green [200 OK, 1.33kB, 711ms]
+  √  status is expected
+
+└ List my notes
+  GET https://colombo-open-deck.vercel.app/api/v1/reviews?mine=true [200 OK, 1.63kB, 721ms]
+  √  status is expected
+
+└ Update review
+  PUT https://colombo-open-deck.vercel.app/api/v1/reviews/sQe5HGFHJVTNP3MSlAkv [200 OK, 1.3kB, 1286ms]
+  √  status is expected
+
+└ Delete review
+  DELETE https://colombo-open-deck.vercel.app/api/v1/reviews/sQe5HGFHJVTNP3MSlAkv [204 No Content, 907B, 999ms]
+  √  status is expected
+
+□ Error examples
+└ Validation error (422)
+  POST https://colombo-open-deck.vercel.app/api/v1/bookings [422 Unprocessable Entity, 1.39kB, 379ms]
+  √  422
+
+└ No token (401)
+  GET https://colombo-open-deck.vercel.app/api/v1/bookings [401 Unauthorized, 1.13kB, 416ms]
+  √  401
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 31 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 30 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 30 │                  9 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 29.2s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 23.92kB (approx)                             │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 861ms [min: 379ms, max: 2.1s, s.d.: 398ms] │
+└───────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                       [39m
+[90m    [39m[90m                [39m[90m                                              [39m
+ 1.  AssertionError  status is expected                           
+                     expected 403 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Routes / Create route (admin)"       
+[90m    [39m[90m                [39m[90m                                              [39m
+ 2.  AssertionError  status is expected                           
+                     expected 404 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Routes / Update route (admin)"       
+[90m    [39m[90m                [39m[90m                                              [39m
+ 3.  AssertionError  status is expected                           
+                     expected 404 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Routes / Delete route (admin)"       
+[90m    [39m[90m                [39m[90m                                              [39m
+ 4.  AssertionError  status is expected                           
+                     expected 403 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Stops / Create stop (admin)"         
+[90m    [39m[90m                [39m[90m                                              [39m
+ 5.  AssertionError  status is expected                           
+                     expected 404 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Stops / Update stop (admin)"         
+[90m    [39m[90m                [39m[90m                                              [39m
+ 6.  AssertionError  status is expected                           
+                     expected 404 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Stops / Delete stop (admin)"         
+[90m    [39m[90m                [39m[90m                                              [39m
+ 7.  AssertionError  status is expected                           
+                     expected 403 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Schedules / Create schedule (admin)" 
+[90m    [39m[90m                [39m[90m                                              [39m
+ 8.  AssertionError  status is expected                           
+                     expected 404 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Schedules / Update schedule (admin)" 
+[90m    [39m[90m                [39m[90m                                              [39m
+ 9.  AssertionError  status is expected                           
+                     expected 404 to be one of [ 200, 201, 204 ]  
+                     at assertion:0 in test-script                
+                     inside "Schedules / Delete schedule (admin)" 
