@@ -94,16 +94,12 @@ colombo-open-deck/
 │   │   └── widgets/       custom widgets
 │   ├── test/       unit and widget tests
 │   └── android/    Android project (Firebase config included; the app targets Android)
-└── docs/
-    ├── SETUP.md              step-by-step setup and build guide
-    ├── CODE_WALKTHROUGH.md   how data flows through the app
-    └── SUBMISSION.md         how to prepare the zip for submission
 ```
 
 ## Quick start
 
 ```bash
-# Backend (needs backend/serviceAccountKey.json and backend/.env, see docs/SETUP.md)
+# Backend (needs backend/serviceAccountKey.json and backend/.env, see Setup below)
 cd backend
 npm install
 npm run dev            # http://localhost:3000/health
@@ -121,7 +117,19 @@ flutter build apk --release
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api/v1
 ```
 
-Full instructions: **[docs/SETUP.md](docs/SETUP.md)**.
+## Setup
+
+1. **Firebase:** create a project, enable Authentication (Email/Password) and Cloud Firestore,
+   and publish the rules in `backend/firestore.rules`.
+2. **App:** in `mobile/`, run `flutterfire configure --project=<project-id> --platforms=android`.
+3. **Backend key:** Project settings > Service accounts > Generate new private key, saved as
+   `backend/serviceAccountKey.json` (git-ignored, never commit it).
+4. **Backend env:** copy `backend/.env.example` to `backend/.env` and set `ADMIN_EMAILS`. Then
+   `npm run seed` loads 12 Colombo stops, 3 routes and 10 departures.
+5. **Hosting (Vercel):** root directory `backend`, framework preset Other, environment variables
+   `FIREBASE_SERVICE_ACCOUNT` (whole key JSON) and `ADMIN_EMAILS`. `/health` reports `firebaseCredentials: ok`.
+6. **Postman:** import `backend/postman/ColomboOpenDeck.postman_collection.json`, set `baseUrl`,
+   `firebaseApiKey`, `email`, `password`, and run **0. Sign in** first.
 
 ## Tech stack
 

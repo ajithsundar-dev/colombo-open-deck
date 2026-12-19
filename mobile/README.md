@@ -1,6 +1,6 @@
 # Colombo Open Deck: Flutter app
 
-MVVM with Provider. See [`../docs/SETUP.md`](../docs/SETUP.md) to run it.
+MVVM with Provider. See the setup steps in the [main README](../README.md).
 
 ```
 lib/

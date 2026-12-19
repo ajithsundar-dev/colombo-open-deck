@@ -27,7 +27,7 @@ class SetupErrorApp extends StatelessWidget {
               const SizedBox(height: 12),
               const Text(
                 'Run "flutterfire configure" in the mobile folder, then restart the app. '
-                'Step-by-step instructions are in docs/SETUP.md.',
+                'Setup steps are in README.md.',
               ),
               const SizedBox(height: 16),
               Text(message, style: Theme.of(context).textTheme.bodySmall),

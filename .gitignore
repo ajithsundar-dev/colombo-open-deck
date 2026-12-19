@@ -20,6 +20,9 @@ mobile/android/app/release/
 *.jks
 key.properties
 
+# Editor
+.vscode/
+
 # OS
 .DS_Store
 Thumbs.db

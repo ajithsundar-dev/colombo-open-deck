@@ -43,7 +43,7 @@ backend/
 ## Deploy (Vercel)
 
 Root directory `backend`, framework preset **Other**, environment variables
-`FIREBASE_SERVICE_ACCOUNT` (whole service-account JSON) and `ADMIN_EMAILS`. See `../docs/SETUP.md` step 6.
+`FIREBASE_SERVICE_ACCOUNT` (whole service-account JSON) and `ADMIN_EMAILS`.
 
 ## Endpoints (`/api/v1`)
 
